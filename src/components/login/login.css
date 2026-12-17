@@ -1,0 +1,892 @@
+/* =========================================================
+   INDIAN DIYA BAATI LAMP LOGIN DESIGN
+   ========================================================= */
+
+.diya-login-page {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: #0d0806;
+  color: #f3eadf;
+  transition: background-color 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diya-login-page.theme-lit {
+  background-color: #160d07;
+}
+
+.sanctum-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 28% 54%, rgba(120, 62, 18, 0.14) 0%, rgba(13, 8, 6, 0.94) 62%),
+    linear-gradient(140deg, #0d0806 0%, #140c08 100%);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), background 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diya-login-page.theme-lit .sanctum-backdrop {
+  background:
+    radial-gradient(circle at 30% 52%, rgba(245, 158, 11, 0.24) 0%, rgba(180, 83, 9, 0.14) 36%, rgba(20, 11, 6, 0.96) 76%),
+    linear-gradient(140deg, #1b0f07 0%, #0f0906 100%);
+}
+
+.diya-login-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 48px;
+  align-items: center;
+}
+
+/* =========================================================
+   LEFT COLUMN: ALTAR & INTERACTIVE DIYA BAATI
+   ========================================================= */
+
+.diya-altar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.sanctum-brand-block {
+  max-width: 460px;
+}
+
+.sanctum-brand-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #b78d62;
+  margin-bottom: 10px;
+  transition: color 360ms ease;
+}
+
+.theme-lit .sanctum-brand-name {
+  color: #fbbf24;
+}
+
+.sanctum-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #dfd3c3;
+  margin: 0 0 12px 0;
+  transition: color 360ms ease;
+}
+
+.theme-lit .sanctum-headline {
+  color: #fff7e6;
+}
+
+.sanctum-subtext {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #9e8c7a;
+  margin: 0;
+  transition: color 360ms ease;
+}
+
+.theme-lit .sanctum-subtext {
+  color: #e6d3b8;
+}
+
+/* Diya Stage */
+.diya-stage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.diya-ambient-glow {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%) scale(0.7);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(253, 224, 71, 0.36) 0%,
+    rgba(245, 158, 11, 0.2) 38%,
+    rgba(217, 119, 6, 0.06) 66%,
+    rgba(0, 0, 0, 0) 78%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diya-stage.is-lit .diya-ambient-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.12);
+  animation: diyaAuraPulse 3.6s ease-in-out infinite;
+}
+
+.diya-stage.is-lit.is-calm .diya-ambient-glow {
+  opacity: 0.72;
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.diya-stage.is-lit.is-radiant .diya-ambient-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.24);
+}
+
+.diya-floor-reflection {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  width: 280px;
+  height: 54px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.32) 0%, rgba(245, 158, 11, 0) 75%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.diya-stage.is-lit .diya-floor-reflection {
+  opacity: 1;
+}
+
+.diya-interactive-btn {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 24px;
+  outline: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diya-interactive-btn:hover {
+  transform: translateY(-2px);
+}
+
+.diya-interactive-btn:active {
+  transform: scale(0.985);
+}
+
+.diya-interactive-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.65);
+}
+
+.diya-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+}
+
+/* Flame Animation */
+.diya-flame-group {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: diyaFlameSway 2.3s ease-in-out infinite;
+}
+
+.diya-stage.is-calm .diya-flame-group {
+  animation: diyaFlameCalm 2.8s ease-in-out infinite;
+}
+
+.flame-inner {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: diyaInnerFlicker 1.4s ease-in-out infinite;
+}
+
+.flame-halo-circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diyaHaloBreath 2.6s ease-in-out infinite;
+}
+
+/* Unlit smoke wisp */
+.diya-smoke {
+  opacity: 0.48;
+  animation: smokeRise 3.8s ease-in-out infinite;
+}
+
+/* Rising light motes */
+.diya-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.diya-stage.is-lit .diya-embers {
+  opacity: 1;
+}
+
+.ember {
+  position: absolute;
+  bottom: 48%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #fde047;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+  opacity: 0;
+}
+
+.diya-stage.is-lit .ember-1 { left: 46%; animation: emberFloat 3.4s ease-out infinite 0.1s; }
+.diya-stage.is-lit .ember-2 { left: 53%; animation: emberFloat 4.1s ease-out infinite 0.8s; }
+.diya-stage.is-lit .ember-3 { left: 49%; animation: emberFloat 3.7s ease-out infinite 1.5s; }
+.diya-stage.is-lit .ember-4 { left: 56%; animation: emberFloat 4.4s ease-out infinite 2.1s; }
+.diya-stage.is-lit .ember-5 { left: 43%; animation: emberFloat 3.9s ease-out infinite 2.7s; }
+
+/* Diya Control Button */
+.diya-control-bar {
+  position: relative;
+  z-index: 3;
+  margin-top: 6px;
+}
+
+.diya-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diya-toggle-btn.unlit {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.38);
+}
+
+.diya-toggle-btn.unlit:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(251, 191, 36, 0.65);
+  transform: translateY(-1px);
+}
+
+.diya-toggle-btn.lit {
+  background: rgba(255, 251, 235, 0.1);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+.diya-toggle-btn.lit:hover {
+  background: rgba(255, 251, 235, 0.18);
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.diya-toggle-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.6);
+}
+
+.diya-toggle-flame-icon {
+  color: #f59e0b;
+}
+
+/* =========================================================
+   RIGHT COLUMN: LOGIN CARD (TWILIGHT vs ILLUMINATED)
+   ========================================================= */
+
+.login-card-column {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 448px;
+  border-radius: 20px;
+  padding: 36px 34px;
+  transition:
+    background-color 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 360ms ease;
+}
+
+/* Unlit Twilight Card State */
+.login-card.card-unlit {
+  background: #17110d;
+  border: 1px solid rgba(180, 130, 82, 0.22);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  color: #ede2d4;
+}
+
+/* Lit Illuminated Parchment Card State */
+.login-card.card-lit {
+  background: #fffcf5;
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 42px rgba(245, 158, 11, 0.22);
+  color: #23170d;
+}
+
+.login-header {
+  margin-bottom: 24px;
+}
+
+.login-header h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 6px 0;
+  color: inherit;
+}
+
+.login-header p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: #a49382;
+}
+
+.card-lit .login-header p {
+  color: #6b533e;
+}
+
+/* Error Alert */
+.login-error-alert {
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.card-lit .login-error-alert {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.login-error-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.login-error-row i {
+  margin-top: 2px;
+}
+
+.copy-domain-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c8b8a6;
+}
+
+.card-lit .input-group label {
+  color: #463222;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-field-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 14px;
+  color: #8c7a69;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.card-lit .field-icon {
+  color: #9c7b5c;
+}
+
+.input-field-wrapper input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 42px 11px 40px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 180ms ease, background-color 240ms ease, box-shadow 180ms ease, color 200ms ease;
+}
+
+.card-unlit .input-field-wrapper input {
+  background: #211913;
+  border: 1px solid rgba(180, 130, 82, 0.25);
+  color: #f6ede2;
+}
+
+.card-unlit .input-field-wrapper input::placeholder {
+  color: #837261;
+}
+
+.card-lit .input-field-wrapper input {
+  background: #f8f2e7;
+  border: 1px solid #e4d5c1;
+  color: #23170d;
+}
+
+.card-lit .input-field-wrapper input::placeholder {
+  color: #9b846d;
+}
+
+.input-field-wrapper input:focus {
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+}
+
+.card-lit .input-field-wrapper input:focus {
+  background: #ffffff;
+}
+
+.password-visibility-btn {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #8c7a69;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.password-visibility-btn:hover {
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.08);
+}
+
+.password-visibility-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.5);
+}
+
+/* Primary Submit CTA */
+.login-submit-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, background 260ms ease;
+}
+
+.card-unlit .login-submit-btn {
+  background: #7c4a1d;
+  color: #fef3c7;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.card-unlit .login-submit-btn:hover:not(:disabled) {
+  background: #925823;
+  transform: translateY(-1px);
+}
+
+.card-lit .login-submit-btn {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.3);
+}
+
+.card-lit .login-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  box-shadow: 0 10px 24px rgba(194, 65, 12, 0.36);
+  transform: translateY(-1px);
+}
+
+.login-submit-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.login-submit-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55);
+}
+
+.btn-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Divider */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 12.5px;
+  color: #837261;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(180, 130, 82, 0.2);
+}
+
+.card-lit .login-divider {
+  color: #8d745d;
+}
+
+.card-lit .login-divider::before,
+.card-lit .login-divider::after {
+  background: #e6d7c3;
+}
+
+/* Google Sign-In Button */
+.google-signin-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 180ms ease;
+}
+
+.card-unlit .google-signin-btn {
+  background: #231a14;
+  border: 1px solid rgba(180, 130, 82, 0.28);
+  color: #f3eadf;
+}
+
+.card-unlit .google-signin-btn:hover:not(:disabled) {
+  background: #2d2119;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.card-lit .google-signin-btn {
+  background: #ffffff;
+  border: 1px solid #dfd0bc;
+  color: #23170d;
+}
+
+.card-lit .google-signin-btn:hover:not(:disabled) {
+  background: #fdf8ef;
+  border-color: #c28e54;
+}
+
+.google-signin-btn .fa-google {
+  color: #ea4335;
+}
+
+.google-signin-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.google-signin-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.5);
+}
+
+/* Sign Up / Sign In Switch */
+.auth-toggle-text {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #a49382;
+}
+
+.card-lit .auth-toggle-text {
+  color: #6b533e;
+}
+
+.auth-switch-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fbbf24;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-lit .auth-switch-link {
+  color: #b45309;
+}
+
+.auth-switch-link:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Footer Back Link */
+.login-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(180, 130, 82, 0.18);
+  text-align: center;
+}
+
+.card-lit .login-footer {
+  border-top-color: #ecdecb;
+}
+
+.back-home-btn {
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #a49382;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.card-lit .back-home-btn {
+  color: #6b533e;
+}
+
+.back-home-btn:hover {
+  color: #fbbf24;
+}
+
+.card-lit .back-home-btn:hover {
+  color: #b45309;
+  background: rgba(180, 83, 9, 0.08);
+}
+
+.back-home-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55);
+}
+
+/* =========================================================
+   KEYFRAMES & REDUCED MOTION
+   ========================================================= */
+
+@keyframes diyaFlameSway {
+  0%, 100% {
+    transform: rotate(-1.5deg) scale(1, 1);
+  }
+  25% {
+    transform: rotate(1.8deg) scale(0.98, 1.04);
+  }
+  50% {
+    transform: rotate(-0.8deg) scale(1.02, 0.97);
+  }
+  75% {
+    transform: rotate(2.1deg) scale(0.99, 1.03);
+  }
+}
+
+@keyframes diyaFlameCalm {
+  0%, 100% {
+    transform: rotate(-0.6deg) scale(0.92, 0.92);
+  }
+  50% {
+    transform: rotate(0.6deg) scale(0.94, 0.95);
+  }
+}
+
+@keyframes diyaInnerFlicker {
+  0%, 100% {
+    transform: scale(1, 1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(0.94, 1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes diyaHaloBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes diyaAuraPulse {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(3px);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-10px);
+    opacity: 0.12;
+  }
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-90px) scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .diya-login-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 480px;
+  }
+
+  .diya-stage {
+    max-width: 300px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diya-flame-group,
+  .flame-inner,
+  .flame-halo-circle,
+  .diya-smoke,
+  .ember,
+  .diya-ambient-glow {
+    animation: none !important;
+  }
+
+  .diya-login-page,
+  .sanctum-backdrop,
+  .login-card,
+  .diya-interactive-btn,
+  .login-submit-btn {
+    transition: none !important;
+  }
+}
