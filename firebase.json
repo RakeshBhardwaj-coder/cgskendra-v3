@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "cgskendraa",
     "public": "dist",
     "ignore": [
       "firebase.json",
