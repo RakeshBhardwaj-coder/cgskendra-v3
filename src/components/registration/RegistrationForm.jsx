@@ -109,11 +109,14 @@ function RegistrationForm() {
 
   // Camera state
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraStarting, setCameraStarting] = useState(false);
+  const [cameraFacing, setCameraFacing] = useState('user');
   const [cameraError, setCameraError] = useState('');
   const [photoInfoText, setPhotoInfoText] = useState('');
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const fileInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
 
   const stopCameraStream = () => {
     if (streamRef.current) {
@@ -124,6 +127,7 @@ function RegistrationForm() {
       videoRef.current.srcObject = null;
     }
     setCameraOpen(false);
+    setCameraStarting(false);
   };
 
   useEffect(() => {
@@ -226,10 +230,12 @@ function RegistrationForm() {
   // Attach media stream cleanly whenever cameraOpen becomes true
   useEffect(() => {
     if (cameraOpen && videoRef.current && streamRef.current) {
-      videoRef.current.srcObject = streamRef.current;
+      if (videoRef.current.srcObject !== streamRef.current) {
+        videoRef.current.srcObject = streamRef.current;
+      }
       videoRef.current.play?.().catch(() => {});
     }
-  }, [cameraOpen]);
+  }, [cameraOpen, cameraFacing]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -277,45 +283,102 @@ function RegistrationForm() {
     reader.readAsDataURL(file);
   };
 
-  const handleStartCamera = async () => {
+  const handleCameraFileSelect = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setError('');
+    setCameraError('');
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const rawUrl = reader.result;
+        const optimizedUrl = await compressImageToDataUrl(rawUrl, 720, 0.85);
+        const approxKB = Math.max(100, Math.round((optimizedUrl.length * 0.75) / 1024));
+        setFormData((prev) => ({ ...prev, photoDataUrl: optimizedUrl }));
+        setPhotoInfoText(`Captured via Camera (~${approxKB} KB)`);
+        stopCameraStream();
+      } catch {
+        setError('फोटो प्रोसेस करने में समस्या आई। कृपया पुनः प्रयास करें।');
+      } finally {
+        if (cameraInputRef.current) cameraInputRef.current.value = '';
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleStartCamera = async (facingOverride) => {
+    const targetFacing = typeof facingOverride === 'string' ? facingOverride : cameraFacing;
     setCameraError('');
     setError('');
+
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setCameraError('आपका ब्राउज़र लाइव कैमरा सपोर्ट नहीं करता। कृपया "Select Photo" विकल्प का उपयोग करें।');
+      if (cameraInputRef.current) {
+        cameraInputRef.current.click();
+      }
+      setCameraError(
+        'लाइव कैमरा यहाँ उपलब्ध नहीं है। आप नीचे "Open Device Camera" से सीधे कैमरा खोलकर फोटो ले सकते हैं।'
+      );
       return;
     }
+
+    setCameraStarting(true);
     try {
       stopCameraStream();
+      setCameraStarting(true);
       let stream;
       try {
         stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 900 } },
+          video: {
+            facingMode: { ideal: targetFacing },
+            width: { ideal: 720 },
+            height: { ideal: 900 },
+          },
           audio: false,
         });
       } catch (constraintErr) {
-        if (constraintErr?.name === 'OverconstrainedError' || constraintErr?.name === 'NotFoundError') {
+        if (
+          constraintErr?.name === 'OverconstrainedError' ||
+          constraintErr?.name === 'NotFoundError' ||
+          constraintErr?.name === 'TypeError'
+        ) {
           stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
         } else {
           throw constraintErr;
         }
       }
       streamRef.current = stream;
+      setCameraFacing(targetFacing);
       setCameraOpen(true);
     } catch (err) {
       console.warn('Camera notice:', err?.name || err?.message);
       const name = err?.name || '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         setCameraError(
-          'कैमरा अनुमति अस्वीकार की गई (Permission Denied)। कृपया ब्राउज़र के एड्रेस बार (Lock / Camera आइकन) से कैमरा Allow करें, या "Select Photo" बटन से फोटो अपलोड करें।'
+          'कैमरा अनुमति अस्वीकार की गई (Permission Denied)। कृपया ब्राउज़र के एड्रेस बार (Lock / Camera आइकन) में Camera को Allow करें और पुनः प्रयास करें, या नीचे "Open Device Camera" उपयोग करें।'
         );
       } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-        setCameraError('इस डिवाइस में कोई कैमरा नहीं मिला। कृपया "Select Photo" बटन से फोटो चुनें।');
+        setCameraError(
+          'इस डिवाइस में लाइव कैमरा नहीं मिला। नीचे "Open Device Camera" या "Select Photo" से फोटो चुनें।'
+        );
       } else if (name === 'NotReadableError' || name === 'TrackStartError') {
-        setCameraError('कैमरा किसी अन्य ऐप में उपयोग हो रहा है। उसे बंद करके पुनः प्रयास करें या "Select Photo" चुनें।');
+        setCameraError(
+          'कैमरा किसी अन्य ऐप में उपयोग हो रहा है। उसे बंद करके पुनः प्रयास करें या "Open Device Camera" उपयोग करें।'
+        );
       } else {
-        setCameraError('कैमरा शुरू नहीं हो सका। कृपया ब्राउज़र अनुमति जांचें या "Select Photo" विकल्प का उपयोग करें।');
+        setCameraError(
+          'लाइव कैमरा शुरू नहीं हो सका। कृपया कैमरा अनुमति Allow करें या नीचे "Open Device Camera" बटन से फोटो लें।'
+        );
       }
+    } finally {
+      setCameraStarting(false);
     }
+  };
+
+  const handleSwitchCamera = () => {
+    const nextFacing = cameraFacing === 'user' ? 'environment' : 'user';
+    handleStartCamera(nextFacing);
   };
 
   const handleCapturePhoto = () => {
@@ -331,6 +394,10 @@ function RegistrationForm() {
     canvas.height = targetH;
 
     const ctx = canvas.getContext('2d');
+    if (cameraFacing === 'user') {
+      ctx.translate(targetW, 0);
+      ctx.scale(-1, 1);
+    }
     ctx.drawImage(video, 0, 0, targetW, targetH);
 
     let dataUrl = canvas.toDataURL('image/jpeg', 0.88);
@@ -1153,7 +1220,7 @@ function RegistrationForm() {
                   <div className="reg-photo-controls">
                     <p className="reg-photo-hint">
                       अपनी पासपोर्ट साइज स्पष्ट फोटो अपलोड करें (100 KB से 1 MB के बीच) अथवा नीचे{' '}
-                      <strong>Use Camera</strong> बटन से तुरंत फोटो खींचें।
+                      <strong>Take Photo</strong> बटन से कैमरा खोलकर तुरंत फोटो खींचें।
                     </p>
 
                     <div className="reg-photo-actions">
@@ -1162,6 +1229,14 @@ function RegistrationForm() {
                         type="file"
                         accept="image/*"
                         onChange={handleFileSelect}
+                        style={{ display: 'none' }}
+                      />
+                      <input
+                        ref={cameraInputRef}
+                        type="file"
+                        accept="image/*"
+                        capture={cameraFacing}
+                        onChange={handleCameraFileSelect}
                         style={{ display: 'none' }}
                       />
                       <button
@@ -1176,11 +1251,12 @@ function RegistrationForm() {
                       {!cameraOpen ? (
                         <button
                           type="button"
-                          onClick={handleStartCamera}
+                          onClick={() => handleStartCamera()}
                           className="reg-btn-camera"
+                          disabled={cameraStarting}
                         >
-                          <i className="fa-solid fa-camera"></i>
-                          Use Camera
+                          <i className={`fa-solid ${cameraStarting ? 'fa-spinner fa-spin' : 'fa-camera'}`}></i>
+                          {cameraStarting ? 'Opening Camera...' : 'Take Photo'}
                         </button>
                       ) : (
                         <button
@@ -1201,7 +1277,27 @@ function RegistrationForm() {
                     )}
 
                     {cameraError && (
-                      <div className="reg-camera-error">{cameraError}</div>
+                      <div className="reg-camera-error" role="alert">
+                        <div>{cameraError}</div>
+                        <div className="reg-camera-error-actions">
+                          <button
+                            type="button"
+                            onClick={() => handleStartCamera()}
+                            className="reg-btn-device-cam"
+                          >
+                            <i className="fa-solid fa-rotate-right"></i>
+                            Retry Camera
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => cameraInputRef.current?.click()}
+                            className="reg-btn-device-cam is-primary"
+                          >
+                            <i className="fa-solid fa-camera"></i>
+                            Open Device Camera
+                          </button>
+                        </div>
+                      </div>
                     )}
 
                     {cameraOpen && (
@@ -1211,7 +1307,8 @@ function RegistrationForm() {
                           autoPlay
                           playsInline
                           muted
-                          className="reg-camera-video"
+                          onLoadedMetadata={(e) => e.currentTarget.play?.().catch(() => {})}
+                          className={`reg-camera-video ${cameraFacing === 'user' ? 'is-mirrored' : ''}`}
                         />
                         <div className="reg-camera-bar">
                           <button
@@ -1221,6 +1318,15 @@ function RegistrationForm() {
                           >
                             <i className="fa-solid fa-circle-dot"></i>
                             Capture Photo
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleSwitchCamera}
+                            className="reg-camera-switch-btn"
+                            title="Switch Camera"
+                          >
+                            <i className="fa-solid fa-camera-rotate"></i>
+                            Flip Camera
                           </button>
                         </div>
                       </div>

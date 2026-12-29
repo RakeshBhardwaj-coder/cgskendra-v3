@@ -26,13 +26,13 @@ const validEnvApiKey =
         : null;
 
 const firebaseConfig = {
-    apiKey: validEnvApiKey || "AIzaSyDRsYErchS7fa53_sM3qkxQy9v-d6FqT5k",
-    authDomain: "cgskendraa.firebaseapp.com",
-    projectId: "cgskendraa",
-    storageBucket: "cgskendraa.firebasestorage.app",
-    messagingSenderId: "186359422429",
-    appId: "1:186359422429:web:6891ec21f40a4b5afeaa34",
-    measurementId: "G-4PDN6PQE7T"
+    apiKey: validEnvApiKey || "AIzaSyB9t3QYdKvZTnILSzaaOEncU_UkMunHiQM",
+    authDomain: "cgskindia.firebaseapp.com",
+    projectId: "cgskindia",
+    storageBucket: "cgskindia.firebasestorage.app",
+    messagingSenderId: "998905850888",
+    appId: "1:998905850888:web:a9c85f8c2124060c4db5bd",
+    measurementId: "G-35K42QR5DP"
 };
 
 export const OWNER_EMAIL = "rakeshbhardwajtech@gmail.com";
