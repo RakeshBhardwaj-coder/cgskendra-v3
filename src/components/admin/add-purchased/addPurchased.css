@@ -137,3 +137,68 @@
   font-weight: 600;
   color: #4f46e5;
 }
+
+html.dark .admin-purchased-container {
+  background: var(--nm-bg);
+  color: var(--nm-text);
+}
+
+html.dark .purchased-header-row h2 {
+  color: var(--nm-text-strong);
+}
+
+html.dark .purchased-header-row p {
+  color: var(--nm-text-muted);
+}
+
+html.dark .purchased-search-box {
+  background: var(--nm-input-bg);
+  border-color: var(--nm-input-border);
+}
+
+html.dark .purchased-search-box input {
+  background: transparent;
+  color: var(--nm-input-text);
+}
+
+html.dark .purchased-table-wrapper {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+}
+
+html.dark .admin-purchased-table th {
+  background: var(--nm-surface-2);
+  color: var(--nm-text-body);
+  border-bottom-color: var(--nm-border);
+}
+
+html.dark .admin-purchased-table td {
+  border-bottom-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .user-email-text,
+html.dark .course-title-cell {
+  color: var(--nm-text-strong);
+}
+
+html.dark .price-badge {
+  background: var(--nm-surface-3);
+  color: var(--nm-text-strong);
+}
+
+html.dark .status-badge.success {
+  background: var(--nm-success-bg);
+  color: var(--nm-success-text);
+}
+
+html.dark .admin-purchased-loading,
+html.dark .purchased-empty {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+  color: var(--nm-text-muted);
+}
+
+html.dark .admin-purchased-loading p {
+  color: var(--nm-accent-text);
+}

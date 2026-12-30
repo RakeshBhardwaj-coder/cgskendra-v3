@@ -491,7 +491,7 @@ function AdminPosts() {
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: '50px', color: '#4f46e5', fontWeight: 'bold' }}>
+      <div style={{ textAlign: 'center', padding: '50px', color: 'var(--nm-accent-text)', fontWeight: 'bold' }}>
         Loading Posts & Notification Manager...
       </div>
     );
@@ -505,11 +505,11 @@ function AdminPosts() {
       <div style={cardStyle}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
           <div>
-            <h2 style={{ margin: '0 0 4px', fontSize: '20px', color: '#0f172a' }}>
-              <i className="fa-solid fa-newspaper" style={{ color: '#4f46e5', marginRight: '8px' }}></i>
+            <h2 style={{ margin: '0 0 4px', fontSize: '20px', color: 'var(--nm-text-strong)' }}>
+              <i className="fa-solid fa-newspaper" style={{ color: 'var(--nm-accent-text)', marginRight: '8px' }}></i>
               {editingId ? 'Edit Post / Update' : 'Add New Post / Update (Auto-Sliding on Website)'}
             </h2>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--nm-text-muted)' }}>
               Nayi jankari, price aur rich text details add karein — Firebase mein save hote hi website ke Posts slider mein live dikhega.
             </p>
           </div>
@@ -618,7 +618,7 @@ function AdminPosts() {
 
           <div>
             <label style={labelStyle}>Post Details (Rich Text Editor)</label>
-            <div style={{ background: '#fff', borderRadius: '8px' }}>
+            <div style={{ background: 'var(--nm-input-bg)', borderRadius: '8px' }}>
               <ReactQuill
                 theme="snow"
                 value={contentHtml}
@@ -641,20 +641,20 @@ function AdminPosts() {
 
       {/* 2. PUBLISHED / SAVED POSTS LIST */}
       <div style={cardStyle}>
-        <h3 style={{ margin: '0 0 14px', fontSize: '18px', color: '#0f172a' }}>
+        <h3 style={{ margin: '0 0 14px', fontSize: '18px', color: 'var(--nm-text-strong)' }}>
           Saved Posts ({posts.length})
         </h3>
 
         {posts.length === 0 ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#64748b', background: '#f8fafc', borderRadius: '10px', border: '1px dashed #cbd5e1' }}>
+          <div style={{ padding: '24px', textAlign: 'center', color: 'var(--nm-text-muted)', background: 'var(--nm-surface-2)', borderRadius: '10px', border: '1px dashed var(--nm-border-strong)' }}>
             Abhi koi post add nahi kiya gaya hai. Upar form se pehla post publish karein.
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: '14px' }}>
             {posts.map((post) => (
-              <div key={post.id} style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '14px', background: '#f8fafc', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div key={post.id} style={{ border: '1px solid var(--nm-border)', borderRadius: '12px', padding: '14px', background: 'var(--nm-surface-2)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: '700', padding: '2px 8px', borderRadius: '999px', background: '#eef2ff', color: '#4f46e5' }}>
+                  <span style={{ fontSize: '11px', fontWeight: '700', padding: '2px 8px', borderRadius: '999px', background: 'var(--nm-accent-soft)', color: 'var(--nm-accent-text)' }}>
                     {post.badge || 'Update'}
                   </span>
                   <span style={{
@@ -662,19 +662,19 @@ function AdminPosts() {
                     fontWeight: '700',
                     padding: '2px 8px',
                     borderRadius: '999px',
-                    background: post.status === 'draft' ? '#fef3c7' : '#dcfce7',
-                    color: post.status === 'draft' ? '#b45309' : '#15803d',
+                    background: post.status === 'draft' ? 'var(--nm-warning-bg)' : 'var(--nm-success-bg)',
+                    color: post.status === 'draft' ? 'var(--nm-warning-text)' : 'var(--nm-success-text)',
                   }}>
                     {post.status === 'draft' ? 'Draft' : 'Published'}
                   </span>
                 </div>
-                <strong style={{ fontSize: '15px', color: '#0f172a' }}>{post.title}</strong>
+                <strong style={{ fontSize: '15px', color: 'var(--nm-text-strong)' }}>{post.title}</strong>
                 {post.price && (
-                  <div style={{ fontSize: '13px', fontWeight: '700', color: '#15803d' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '700', color: 'var(--nm-success-text)' }}>
                     Price: {post.price.startsWith('₹') || post.price.toLowerCase() === 'free' ? post.price : `₹${post.price}`} {post.priceNote ? `(${post.priceNote})` : ''}
                   </div>
                 )}
-                <div style={{ fontSize: '12.5px', color: '#475569', maxHeight: '54px', overflow: 'hidden' }}>
+                <div style={{ fontSize: '12.5px', color: 'var(--nm-text-body)', maxHeight: '54px', overflow: 'hidden' }}>
                   {stripHtml(post.contentHtml) || 'No details'}
                 </div>
                 <div style={{ marginTop: 'auto', display: 'flex', gap: '6px', flexWrap: 'wrap', paddingTop: '6px' }}>
@@ -694,7 +694,7 @@ function AdminPosts() {
                   <button
                     type="button"
                     onClick={() => handleDeletePost(post)}
-                    style={{ ...btnSmall, background: '#fee2e2', color: '#dc2626', border: 'none' }}
+                    style={{ ...btnSmall, background: 'var(--nm-danger-soft)', color: 'var(--nm-danger-text)', border: 'none' }}
                   >
                     Delete
                   </button>
@@ -707,11 +707,11 @@ function AdminPosts() {
 
       {/* 3. EDITABLE HINDI GRATITUDE EMAIL TEMPLATE & FREE NOTIFICATION DISPATCH */}
       <div style={cardStyle}>
-        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#0f172a' }}>
+        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: 'var(--nm-text-strong)' }}>
           <i className="fa-solid fa-envelope-circle-check" style={{ color: '#0891b2', marginRight: '8px' }}></i>
           Free User Email Notification (Editable Hindi Gratitude Template)
         </h2>
-        <p style={{ margin: '0 0 18px', fontSize: '13px', color: '#64748b' }}>
+        <p style={{ margin: '0 0 18px', fontSize: '13px', color: 'var(--nm-text-muted)' }}>
           Yahan aap छत्तीसगढ़ ग्रामीण साधना केंद्र ka Hindi gratitude email template edit aur save kar sakte hain aur sabhi registered users ko bilkul FREE email bhej sakte hain.
         </p>
 
@@ -741,8 +741,8 @@ function AdminPosts() {
           </div>
 
           {/* Optional Free Automation Config (Google Apps Script / EmailJS) */}
-          <div style={{ padding: '14px', borderRadius: '10px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontWeight: '700', fontSize: '13.5px', color: '#1e293b', marginBottom: '8px' }}>
+          <div style={{ padding: '14px', borderRadius: '10px', background: 'var(--nm-surface-2)', border: '1px solid var(--nm-border)' }}>
+            <div style={{ fontWeight: '700', fontSize: '13.5px', color: 'var(--nm-text-strong)', marginBottom: '8px' }}>
               Optional: Free Auto-Send Setup (Google Apps Script / EmailJS Free Plan)
             </div>
             <div style={grid2}>
@@ -772,7 +772,7 @@ function AdminPosts() {
               <button
                 type="button"
                 onClick={() => setShowAppsScriptHelp((p) => !p)}
-                style={{ background: 'none', border: 'none', color: '#4f46e5', fontSize: '12.5px', fontWeight: '700', cursor: 'pointer', padding: 0 }}
+                style={{ background: 'none', border: 'none', color: 'var(--nm-accent-text)', fontSize: '12.5px', fontWeight: '700', cursor: 'pointer', padding: 0 }}
               >
                 {showAppsScriptHelp ? '▾ Hide Free Google Apps Script Code' : '▸ Show Free 1-Minute Google Apps Script Code (No Cost / No Paid API)'}
               </button>
@@ -828,10 +828,10 @@ function AdminPosts() {
         </form>
 
         {/* SEND NOTIFICATION PANEL */}
-        <div style={{ borderTop: '2px solid #e2e8f0', paddingTop: '18px' }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: '16px', color: '#0f172a' }}>
+        <div style={{ borderTop: '2px solid var(--nm-border)', paddingTop: '18px' }}>
+          <h3 style={{ margin: '0 0 10px', fontSize: '16px', color: 'var(--nm-text-strong)' }}>
             Send Notification for Post:{' '}
-            <span style={{ color: '#4f46e5' }}>{notifyPost?.title || '(Current Draft / Latest Post)'}</span>
+            <span style={{ color: 'var(--nm-accent-text)' }}>{notifyPost?.title || '(Current Draft / Latest Post)'}</span>
           </h3>
 
           {posts.length > 0 && (
@@ -855,9 +855,9 @@ function AdminPosts() {
           )}
 
           {/* Recipients Selection */}
-          <div style={{ marginBottom: '14px', padding: '12px', borderRadius: '10px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+          <div style={{ marginBottom: '14px', padding: '12px', borderRadius: '10px', background: 'var(--nm-surface-2)', border: '1px solid var(--nm-border)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-              <strong style={{ fontSize: '13px', color: '#1e293b' }}>
+              <strong style={{ fontSize: '13px', color: 'var(--nm-text-strong)' }}>
                 Recipients ({getAllTargetEmails().length} selected out of {recipients.length} saved users)
               </strong>
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -883,8 +883,9 @@ function AdminPosts() {
                         gap: '6px',
                         padding: '4px 10px',
                         borderRadius: '999px',
-                        background: checked ? '#eef2ff' : '#fff',
-                        border: `1px solid ${checked ? '#a5b4fc' : '#cbd5e1'}`,
+                        background: checked ? 'var(--nm-accent-soft)' : 'var(--nm-surface)',
+                        border: `1px solid ${checked ? 'var(--nm-accent-border)' : 'var(--nm-border-strong)'}`,
+                        color: 'var(--nm-text)',
                         fontSize: '12px',
                         cursor: 'pointer',
                       }}
@@ -915,14 +916,14 @@ function AdminPosts() {
           </div>
 
           {/* Live Preview */}
-          <div style={{ marginBottom: '14px', padding: '14px', borderRadius: '10px', background: '#fffbeb', border: '1px solid #fde68a' }}>
-            <div style={{ fontSize: '11.5px', fontWeight: '700', color: '#92400e', marginBottom: '6px', textTransform: 'uppercase' }}>
+          <div style={{ marginBottom: '14px', padding: '14px', borderRadius: '10px', background: 'var(--nm-warning-soft)', border: '1px solid var(--nm-warning-border)' }}>
+            <div style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--nm-warning-text)', marginBottom: '6px', textTransform: 'uppercase' }}>
               Live Hindi Email Preview
             </div>
-            <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>
+            <div style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--nm-text-strong)', marginBottom: '8px' }}>
               Subject: {previewRendered.subject}
             </div>
-            <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '13px', color: '#1e293b', lineHeight: '1.6' }}>
+            <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '13px', color: 'var(--nm-text)', lineHeight: '1.6' }}>
               {previewRendered.body}
             </pre>
           </div>
@@ -1001,9 +1002,9 @@ function AdminPosts() {
 }
 
 const cardStyle = {
-  background: '#fff',
+  background: 'var(--nm-surface)',
   borderRadius: '14px',
-  border: '1px solid #e2e8f0',
+  border: '1px solid var(--nm-border)',
   padding: '24px',
   boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
 };
@@ -1018,7 +1019,7 @@ const labelStyle = {
   display: 'block',
   fontSize: '12.5px',
   fontWeight: '600',
-  color: '#334155',
+  color: 'var(--nm-text-body)',
   marginBottom: '5px',
 };
 
@@ -1026,7 +1027,9 @@ const inputStyle = {
   width: '100%',
   padding: '9px 11px',
   borderRadius: '8px',
-  border: '1px solid #cbd5e1',
+  border: '1px solid var(--nm-input-border)',
+  background: 'var(--nm-input-bg)',
+  color: 'var(--nm-input-text)',
   fontSize: '13.5px',
   boxSizing: 'border-box',
 };
@@ -1045,9 +1048,9 @@ const btnPrimary = {
 const btnSecondary = {
   padding: '9px 16px',
   borderRadius: '8px',
-  border: '1px solid #cbd5e1',
-  background: '#f8fafc',
-  color: '#1e293b',
+  border: '1px solid var(--nm-border-strong)',
+  background: 'var(--nm-surface-2)',
+  color: 'var(--nm-text)',
   fontWeight: '600',
   fontSize: '13px',
   cursor: 'pointer',
@@ -1056,9 +1059,9 @@ const btnSecondary = {
 const btnSmall = {
   padding: '5px 10px',
   borderRadius: '6px',
-  border: '1px solid #cbd5e1',
-  background: '#fff',
-  color: '#1e293b',
+  border: '1px solid var(--nm-border-strong)',
+  background: 'var(--nm-surface)',
+  color: 'var(--nm-text)',
   fontWeight: '600',
   fontSize: '12px',
   cursor: 'pointer',
@@ -1067,9 +1070,9 @@ const btnSmall = {
 const successBanner = {
   padding: '11px 14px',
   borderRadius: '8px',
-  background: '#ecfdf5',
-  border: '1px solid #a7f3d0',
-  color: '#047857',
+  background: 'var(--nm-success-soft)',
+  border: '1px solid var(--nm-success-border)',
+  color: 'var(--nm-success-text)',
   fontSize: '13px',
   fontWeight: '600',
   marginBottom: '14px',

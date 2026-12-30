@@ -3,7 +3,7 @@ import React from 'react';
 function ActiveUser({ activeUsers = [] }) {
   return (
     <div className="active-users-widget" style={{ padding: '10px 15px', fontSize: '13px' }}>
-      <div style={{ fontWeight: 'bold', color: '#64748b', marginBottom: '8px', fontSize: '11px', letterSpacing: '0.5px' }}>
+      <div style={{ fontWeight: 'bold', color: 'var(--nm-text-muted)', marginBottom: '8px', fontSize: '11px', letterSpacing: '0.5px' }}>
         ACTIVE USERS ({activeUsers.length})
       </div>
       <div style={{ maxHeight: '120px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -17,13 +17,13 @@ function ActiveUser({ activeUsers = [] }) {
                 borderRadius: '50%',
                 display: 'inline-block'
               }}></span>
-              <span style={{ color: '#334155', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ color: 'var(--nm-text-body)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {user.name || user.email || 'Anonymous User'}
               </span>
             </div>
           ))
         ) : (
-          <span style={{ color: '#94a3b8', fontStyle: 'italic' }}>No active users right now</span>
+          <span style={{ color: 'var(--nm-text-subtle)', fontStyle: 'italic' }}>No active users right now</span>
         )}
       </div>
     </div>

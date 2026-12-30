@@ -39,8 +39,8 @@ function EditInfo({ infoData, setInfoData, handleInfoCardChange, handleMoveInfoC
 
   return (
     <div>
-      <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#1e293b', marginBottom: '5px' }}>Info Section Live Layout Editor</h2>
-      <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '20px' }}>
+      <h2 style={{ fontSize: '20px', fontWeight: '700', color: 'var(--nm-text-strong)', marginBottom: '5px' }}>Info Section Live Layout Editor</h2>
+      <p style={{ color: 'var(--nm-text-muted)', fontSize: '13px', marginBottom: '20px' }}>
         Neeche live layout preview mein text aur 3no steps/cards (Step 01: Sadhna, Step 02: Contact Details, Step 03: Registration Form) ko asani se edit aur reorder karein.
       </p>
 
@@ -86,7 +86,7 @@ function EditInfo({ infoData, setInfoData, handleInfoCardChange, handleMoveInfoC
       </div>
 
       {/* 3 Info Cards Configuration */}
-      <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#1e293b', marginTop: '25px', marginBottom: '15px', borderBottom: '2px solid #e2e8f0', paddingBottom: '8px' }}>
+      <h3 style={{ fontSize: '18px', fontWeight: '700', color: 'var(--nm-text-strong)', marginTop: '25px', marginBottom: '15px', borderBottom: '2px solid var(--nm-border)', paddingBottom: '8px' }}>
         Info Cards Configuration (Card 1 → Card 2 → Card 3)
       </h3>
       

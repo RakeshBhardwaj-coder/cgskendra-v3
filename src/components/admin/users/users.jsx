@@ -91,13 +91,13 @@ function Users() {
     }
   };
 
-  if (loading) return <div style={{ padding: '30px', textAlign: 'center' }}>Loading Registered Users...</div>;
+  if (loading) return <div style={{ padding: '30px', textAlign: 'center', color: 'var(--nm-text-muted)' }}>Loading Registered Users...</div>;
 
   return (
     <section className="admin-section active">
-      <div className="admin-card panel" style={{ padding: '30px', background: '#fff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
-        <h3>Registered Platform Users ({usersList.length})</h3>
-        <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '20px' }}>
+      <div className="admin-card panel" style={{ padding: '30px', background: 'var(--nm-surface)', borderRadius: '14px', border: '1px solid var(--nm-border)' }}>
+        <h3 style={{ color: 'var(--nm-text-strong)' }}>Registered Platform Users ({usersList.length})</h3>
+        <p style={{ fontSize: '13px', color: 'var(--nm-text-muted)', marginBottom: '20px' }}>
           Owner: {OWNER_NAME} ({OWNER_EMAIL}) · Role: admin. Manage registered users and roles below.
         </p>
 
@@ -116,7 +116,7 @@ function Users() {
             placeholder="Full Name (e.g. Rakesh Bhardwaj)"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', flex: '1 1 180px' }}
+            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13px', flex: '1 1 180px' }}
           />
           <input
             type="email"
@@ -124,12 +124,12 @@ function Users() {
             placeholder="Email (e.g. rakeshbhardwajtech@gmail.com)"
             value={newEmail}
             onChange={(e) => setNewEmail(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', flex: '1 1 220px' }}
+            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13px', flex: '1 1 220px' }}
           />
           <select
             value={newRole}
             onChange={(e) => setNewRole(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px' }}
+            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13px' }}
           >
             <option value="user">user</option>
             <option value="admin">admin</option>
@@ -137,7 +137,7 @@ function Users() {
           <button type="submit" disabled={saving} className="btn-toggle-role" style={{ background: '#4f46e5', color: '#fff', borderColor: '#4f46e5' }}>
             {saving ? 'Saving...' : 'Add / Update User'}
           </button>
-          {statusMsg && <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: 600 }}>{statusMsg}</span>}
+          {statusMsg && <span style={{ fontSize: '12px', color: 'var(--nm-success-text)', fontWeight: 600 }}>{statusMsg}</span>}
         </form>
 
         <div className="users-table-wrapper">
@@ -168,7 +168,7 @@ function Users() {
                     <td>{usr.createdAt?.toDate ? usr.createdAt.toDate().toLocaleDateString() : 'N/A'}</td>
                     <td>
                       {isOwner ? (
-                        <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Protected Owner</span>
+                        <span style={{ fontSize: '12px', color: 'var(--nm-text-muted)', fontWeight: 600 }}>Protected Owner</span>
                       ) : (
                         <button onClick={() => handleRoleToggle(usr)} className="btn-toggle-role">
                           Toggle Role ({usr.role === 'admin' ? 'Make User' : 'Make Admin'})

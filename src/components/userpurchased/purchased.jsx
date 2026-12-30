@@ -5,6 +5,7 @@ import { signOut } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import SadhnaFullDetails from '../sadhna/sadhna-full-details.jsx';
 import TotalPaymentDetails from './totalPaymentDetails.jsx';
+import ThemeToggle from '../common/ThemeToggle.jsx';
 import './purchased.css'; 
 
 const stripHtml = (html) => {
@@ -166,18 +167,19 @@ function Purchased({ name = "Guest" }) {
 
   return (
     <div>
-      <section id="purchased" className="purchased-section" style={{ padding: '40px 20px', minHeight: '70vh', background: '#f8fafc' }}>
+      <section id="purchased" className="purchased-section" style={{ padding: '40px 20px', minHeight: '100vh', margin: 0, background: 'var(--nm-bg)' }}>
         <div className="purchased-wrapper" style={{ maxWidth: '1100px', margin: '0 auto' }}>
           
           {!selectedCourse && (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px', flexWrap: 'wrap', gap: '15px' }}>
                 <div>
-                  <h2 style={{ color: '#1e293b', fontSize: '24px' }}>My Dashboard ({name})</h2>
-                  <p style={{ color: '#64748b', fontSize: '14px' }}>Aapke purchased courses, favorites aur pending purchases yahan uplabdh hain.</p>
+                  <h2 style={{ color: 'var(--nm-text)', fontSize: '24px' }}>My Dashboard ({name})</h2>
+                  <p style={{ color: 'var(--nm-text-muted)', fontSize: '14px' }}>Aapke purchased courses, favorites aur pending purchases yahan uplabdh hain.</p>
                 </div>
                 
-                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <ThemeToggle variant="compact" />
                   <button onClick={() => navigate('/registration')} style={{ padding: '8px 16px', background: '#0891b2', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
                     📝 Registration Form / Print
                   </button>
@@ -192,33 +194,33 @@ function Purchased({ name = "Guest" }) {
 
               {/* STATS CARDS */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-                <div style={{ background: '#fff', padding: '20px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>Total Enrolled Records</p>
-                  <h3 style={{ fontSize: '28px', color: '#4f46e5', fontWeight: 'bold' }}>{totalEnrolledRecords}</h3>
+                <div style={{ background: 'var(--nm-surface)', padding: '20px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--nm-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>Total Enrolled Records</p>
+                  <h3 style={{ fontSize: '28px', color: 'var(--nm-accent)', fontWeight: 'bold' }}>{totalEnrolledRecords}</h3>
                 </div>
-                <div style={{ background: '#fff', padding: '20px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>Total Course Value</p>
-                  <h3 style={{ fontSize: '28px', color: '#1e293b', fontWeight: 'bold' }}>₹{totalCourseValue}</h3>
+                <div style={{ background: 'var(--nm-surface)', padding: '20px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--nm-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>Total Course Value</p>
+                  <h3 style={{ fontSize: '28px', color: 'var(--nm-text)', fontWeight: 'bold' }}>₹{totalCourseValue}</h3>
                 </div>
-                <div style={{ background: '#fff', padding: '20px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>Total Collected (Paid)</p>
-                  <h3 style={{ fontSize: '28px', color: '#166534', fontWeight: 'bold' }}>₹{totalCollected}</h3>
+                <div style={{ background: 'var(--nm-surface)', padding: '20px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--nm-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>Total Collected (Paid)</p>
+                  <h3 style={{ fontSize: '28px', color: 'var(--nm-success-text)', fontWeight: 'bold' }}>₹{totalCollected}</h3>
                 </div>
-                <div style={{ background: '#fff', padding: '20px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>Total Pending Dues</p>
-                  <h3 style={{ fontSize: '28px', color: '#b91c1c', fontWeight: 'bold' }}>₹{totalPendingDues}</h3>
+                <div style={{ background: 'var(--nm-surface)', padding: '20px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--nm-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>Total Pending Dues</p>
+                  <h3 style={{ fontSize: '28px', color: 'var(--nm-danger-text)', fontWeight: 'bold' }}>₹{totalPendingDues}</h3>
                 </div>
               </div>
 
               {/* TABS */}
-              <div style={{ display: 'flex', gap: '15px', marginBottom: '25px', borderBottom: '2px solid #e2e8f0', paddingBottom: '10px', flexWrap: 'wrap' }}>
-                <button onClick={() => setActiveTab('purchased')} style={{ padding: '10px 20px', background: activeTab === 'purchased' ? '#4f46e5' : '#e2e8f0', color: activeTab === 'purchased' ? '#fff' : '#475569', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', gap: '15px', marginBottom: '25px', borderBottom: '2px solid var(--nm-border)', paddingBottom: '10px', flexWrap: 'wrap' }}>
+                <button onClick={() => setActiveTab('purchased')} style={{ padding: '10px 20px', background: activeTab === 'purchased' ? '#4f46e5' : 'var(--nm-surface-2)', color: activeTab === 'purchased' ? '#fff' : 'var(--nm-text-body)', border: '1px solid var(--nm-border)', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
                   🔓 Purchased ({purchasedCourses.length})
                 </button>
-                <button onClick={() => setActiveTab('favorites')} style={{ padding: '10px 20px', background: activeTab === 'favorites' ? '#ec4899' : '#e2e8f0', color: activeTab === 'favorites' ? '#fff' : '#475569', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
+                <button onClick={() => setActiveTab('favorites')} style={{ padding: '10px 20px', background: activeTab === 'favorites' ? '#ec4899' : 'var(--nm-surface-2)', color: activeTab === 'favorites' ? '#fff' : 'var(--nm-text-body)', border: '1px solid var(--nm-border)', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
                   ❤️ Favorites ({favoritesList.length})
                 </button>
-                <button onClick={() => setActiveTab('pending')} style={{ padding: '10px 20px', background: activeTab === 'pending' ? '#f59e0b' : '#e2e8f0', color: activeTab === 'pending' ? '#fff' : '#475569', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
+                <button onClick={() => setActiveTab('pending')} style={{ padding: '10px 20px', background: activeTab === 'pending' ? '#f59e0b' : 'var(--nm-surface-2)', color: activeTab === 'pending' ? '#fff' : 'var(--nm-text-body)', border: '1px solid var(--nm-border)', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
                   ⏳ Pending Purchases ({pendingPurchases.length})
                 </button>
               </div>
@@ -243,8 +245,8 @@ function Purchased({ name = "Guest" }) {
             <div>
               {activeTab === 'purchased' && (
                 purchasedCourses.length === 0 ? (
-                  <div style={{ textAlign: 'center', background: '#fff', padding: '50px 20px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                    <p style={{ color: '#64748b', marginBottom: '15px', fontSize: '16px' }}>Aapne abhi tak koi purchased course nahi kharida hai.</p>
+                  <div style={{ textAlign: 'center', background: 'var(--nm-surface)', padding: '50px 20px', borderRadius: '10px', border: '1px solid var(--nm-border)' }}>
+                    <p style={{ color: 'var(--nm-text-muted)', marginBottom: '15px', fontSize: '16px' }}>Aapne abhi tak koi purchased course nahi kharida hai.</p>
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
@@ -253,8 +255,8 @@ function Purchased({ name = "Guest" }) {
                         key={course.id}
                         course={course}
                         badgeText="Unlocked 🔓"
-                        badgeBg="#dcfce7"
-                        badgeColor="#166534"
+                        badgeBg="var(--nm-success-bg)"
+                        badgeColor="var(--nm-success-text)"
                         buttonText="Read Full Details & Watch 📖"
                         buttonBg="#10b981"
                         onActionClick={() => setSelectedCourse(course)}
@@ -266,8 +268,8 @@ function Purchased({ name = "Guest" }) {
 
               {activeTab === 'favorites' && (
                 favoritesList.length === 0 ? (
-                  <div style={{ textAlign: 'center', background: '#fff', padding: '50px 20px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                    <p style={{ color: '#64748b', marginBottom: '15px', fontSize: '16px' }}>Aapka koi bhi favorite course nahi hai.</p>
+                  <div style={{ textAlign: 'center', background: 'var(--nm-surface)', padding: '50px 20px', borderRadius: '10px', border: '1px solid var(--nm-border)' }}>
+                    <p style={{ color: 'var(--nm-text-muted)', marginBottom: '15px', fontSize: '16px' }}>Aapka koi bhi favorite course nahi hai.</p>
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
@@ -276,7 +278,7 @@ function Purchased({ name = "Guest" }) {
                         key={course.id}
                         course={course}
                         badgeText="Favorite ❤️"
-                        badgeBg="#fce7f3"
+                        badgeBg="var(--nm-danger-soft)"
                         badgeColor="#ec4899"
                         buttonText="View Full Details 🔍"
                         buttonBg="#ec4899"
@@ -289,8 +291,8 @@ function Purchased({ name = "Guest" }) {
 
               {activeTab === 'pending' && (
                 pendingPurchases.length === 0 ? (
-                  <div style={{ textAlign: 'center', background: '#fff', padding: '50px 20px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                    <p style={{ color: '#64748b', marginBottom: '15px', fontSize: '16px' }}>Aapka koi bhi pending purchase ya ticket nahi hai.</p>
+                  <div style={{ textAlign: 'center', background: 'var(--nm-surface)', padding: '50px 20px', borderRadius: '10px', border: '1px solid var(--nm-border)' }}>
+                    <p style={{ color: 'var(--nm-text-muted)', marginBottom: '15px', fontSize: '16px' }}>Aapka koi bhi pending purchase ya ticket nahi hai.</p>
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
@@ -299,8 +301,8 @@ function Purchased({ name = "Guest" }) {
                         key={course.id}
                         course={course}
                         badgeText="Pending ⏳"
-                        badgeBg="#fef3c7"
-                        badgeColor="#b45309"
+                        badgeBg="var(--nm-warning-bg)"
+                        badgeColor="var(--nm-warning-text)"
                         buttonText="View Pending Details 🔍"
                         buttonBg="#f59e0b"
                         onActionClick={() => setSelectedCourse(course)}

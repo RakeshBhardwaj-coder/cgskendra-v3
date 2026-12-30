@@ -6,6 +6,7 @@ import { auth, ensureUserDocument, isOwnerEmail } from '../../firebase.js';
 
 import { onAuthStateChanged } from 'firebase/auth';
 
+import ThemeToggle from '../common/ThemeToggle.jsx';
 import './navbar.css';
 
 
@@ -188,25 +189,7 @@ function Navbar({ onNavigate }) {
 
             {loadingAuth && (
 
-                <div style={{
-
-                    position: 'absolute',
-
-                    top: 0,
-
-                    left: 0,
-
-                    width: '100%',
-
-                    height: '3px',
-
-                    background: '#e2e8f0',
-
-                    overflow: 'hidden',
-
-                    zIndex: 1000
-
-                }}>
+                <div className="navbar-loading-track">
 
                     <div style={{
 
@@ -246,27 +229,33 @@ function Navbar({ onNavigate }) {
 
 
 
-            {/* Mobile Menu Toggle Icon */}
+            {/* Mobile Actions: Night Mode + Menu Toggle */}
 
-            <button
+            <div className="nav-mobile-actions">
 
-                className="menu-icon"
+                <ThemeToggle variant="compact" />
 
-                type="button"
+                <button
 
-                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                    className="menu-icon"
 
-                aria-expanded={isOpen}
+                    type="button"
 
-                aria-controls="primary-navigation"
+                    aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
 
-                onClick={() => setIsOpen(!isOpen)}
+                    aria-expanded={isOpen}
 
-            >
+                    aria-controls="primary-navigation"
 
-                {isOpen ? '✕' : '☰'}
+                    onClick={() => setIsOpen(!isOpen)}
 
-            </button>
+                >
+
+                    {isOpen ? '✕' : '☰'}
+
+                </button>
+
+            </div>
 
 
 
@@ -282,9 +271,9 @@ function Navbar({ onNavigate }) {
 
                     {loadingAuth ? (
 
-                        <div style={{ padding: '10px', color: '#64748b', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="nav-loading-pill">
 
-                            <div className="spinner-mini" style={{ width: '14px', height: '14px', border: '2px solid #cbd5e1', borderTopColor: '#4f46e5', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }}></div>
+                            <div className="spinner-mini" style={{ width: '14px', height: '14px', border: '2px solid var(--nm-border-strong)', borderTopColor: '#4f46e5', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }}></div>
 
                             <span>Checking session...</span>
 
@@ -292,15 +281,15 @@ function Navbar({ onNavigate }) {
 
                     ) : currentUser ? (
 
-                        <div className="mobile-user-badge" onClick={handleUserClick} style={{ padding: '10px', cursor: 'pointer', background: '#f1f5f9', borderRadius: '8px' }}>
+                        <div className="mobile-user-badge" onClick={handleUserClick}>
 
-                            <div style={{ fontWeight: '600', color: '#1e293b', fontSize: '14px' }}>
+                            <div className="mobile-user-name">
 
                                 👤 {currentUser.displayName || currentUser.email.split('@')[0]}
 
                             </div>
 
-                            <div style={{ fontSize: '11px', color: '#64748b' }}>
+                            <div className="mobile-user-email">
 
                                 {currentUser.email} {isAdmin ? ' (Admin)' : ' (User)'}
 
@@ -317,6 +306,12 @@ function Navbar({ onNavigate }) {
                         </button>
 
                     )}
+
+                    <div className="mobile-theme-row">
+
+                        <ThemeToggle variant="mobile" showLabel />
+
+                    </div>
 
                 </li>
 
@@ -500,13 +495,15 @@ function Navbar({ onNavigate }) {
 
             <div className="nav-right">
 
+                <ThemeToggle variant="compact" />
+
                 {loadingAuth ? (
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                    <div className="nav-loading-pill">
 
-                        <div style={{ width: '14px', height: '14px', border: '2px solid #cbd5e1', borderTopColor: '#4f46e5', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }}></div>
+                        <div style={{ width: '14px', height: '14px', border: '2px solid var(--nm-border-strong)', borderTopColor: '#4f46e5', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }}></div>
 
-                        <span style={{ fontSize: '12px', color: '#64748b' }}>Loading...</span>
+                        <span>Loading...</span>
 
                     </div>
 
@@ -520,19 +517,17 @@ function Navbar({ onNavigate }) {
 
                         title={isAdmin ? "Go to Admin Panel" : "Go to Purchased Sadhna"}
 
-                        style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', cursor: 'pointer', padding: '4px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px' }}
-
                     >
 
-                        <span style={{ fontWeight: '600', fontSize: '13px', color: '#334155', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span className="user-profile-name">
 
-                            <i className="fa-solid fa-user-check" style={{ color: '#4f46e5' }}></i>
+                            <i className="fa-solid fa-user-check" style={{ color: 'var(--nm-accent)' }}></i>
 
                             {currentUser.displayName || currentUser.email.split('@')[0]}
 
                         </span>
 
-                        <span style={{ fontSize: '11px', color: '#64748b' }}>
+                        <span className="user-profile-email">
 
                             {currentUser.email} {isAdmin ? ' 🛡️ Admin' : ''}
 

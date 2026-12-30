@@ -130,13 +130,13 @@ function Process({ isAdmin = false }) {
 
         <div className="process-heading">
           {isEditing ? (
-            <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '10px', background: '#f8fafc', padding: '15px', borderRadius: '8px' }}>
+            <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '10px', background: 'var(--nm-surface-2)', padding: '15px', borderRadius: '8px', border: '1px solid var(--nm-border)' }}>
               <input 
                 type="text" 
                 name="eyebrow" 
                 value={headingData.eyebrow} 
                 onChange={handleHeadingChange}
-                style={{ padding: '8px', fontSize: '14px', width: '100%' }}
+                style={{ padding: '8px', fontSize: '14px', width: '100%', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)', borderRadius: '6px' }}
                 placeholder="Eyebrow Text"
               />
               <input 
@@ -144,14 +144,14 @@ function Process({ isAdmin = false }) {
                 name="title" 
                 value={headingData.title} 
                 onChange={handleHeadingChange}
-                style={{ padding: '8px', fontSize: '16px', width: '100%' }}
+                style={{ padding: '8px', fontSize: '16px', width: '100%', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)', borderRadius: '6px' }}
                 placeholder="Main Title"
               />
               <textarea 
                 name="description" 
                 value={headingData.description} 
                 onChange={handleHeadingChange}
-                style={{ padding: '8px', fontSize: '14px', width: '100%', minHeight: '60px' }}
+                style={{ padding: '8px', fontSize: '14px', width: '100%', minHeight: '60px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)', borderRadius: '6px' }}
                 placeholder="Description"
               />
             </div>
@@ -178,27 +178,27 @@ function Process({ isAdmin = false }) {
               </span>
 
               {isEditing ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: '15px 0', background: '#f8fafc', padding: '10px', borderRadius: '6px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: '15px 0', background: 'var(--nm-surface-2)', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-border)' }}>
                   <input 
                     type="text" 
                     value={item.icon} 
                     onChange={(e) => handleItemChange(index, 'icon', e.target.value)}
                     placeholder="Icon / Emoji"
-                    style={{ padding: '6px', fontSize: '14px' }}
+                    style={{ padding: '6px', fontSize: '14px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)', borderRadius: '5px' }}
                   />
                   <input 
                     type="text" 
                     value={item.title} 
                     onChange={(e) => handleItemChange(index, 'title', e.target.value)}
                     placeholder="Title / Number"
-                    style={{ padding: '6px', fontSize: '14px' }}
+                    style={{ padding: '6px', fontSize: '14px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)', borderRadius: '5px' }}
                   />
                   <input 
                     type="text" 
                     value={item.description} 
                     onChange={(e) => handleItemChange(index, 'description', e.target.value)}
                     placeholder="Description"
-                    style={{ padding: '6px', fontSize: '14px' }}
+                    style={{ padding: '6px', fontSize: '14px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)', borderRadius: '5px' }}
                   />
                 </div>
               ) : (

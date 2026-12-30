@@ -175,3 +175,50 @@
     transition: none;
   }
 }
+
+/* Night Mode */
+html.dark .process-section {
+  background: #0b1120;
+}
+
+html.dark .process-eyebrow {
+  color: #60a5fa;
+}
+
+html.dark .process-heading h2 {
+  color: #f8fafc;
+}
+
+html.dark .process-heading h2 span {
+  color: #60a5fa;
+}
+
+html.dark .process-heading > p {
+  color: #94a3b8;
+}
+
+html.dark .process-card {
+  background: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .process-card:hover {
+  border-color: #3b82f6;
+}
+
+html.dark .process-number {
+  color: #64748b;
+}
+
+html.dark .process-icon {
+  background: rgba(59, 130, 246, 0.14);
+}
+
+html.dark .process-card h3 {
+  color: #f1f5f9;
+}
+
+html.dark .process-card p {
+  color: #94a3b8;
+}

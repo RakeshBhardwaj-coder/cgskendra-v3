@@ -95,7 +95,7 @@ function AdminRules() {
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: '50px', color: '#4f46e5', fontWeight: 'bold' }}>
+      <div style={{ textAlign: 'center', padding: '50px', color: 'var(--nm-accent-text)', fontWeight: 'bold' }}>
         Loading Rules & Conditions...
       </div>
     );
@@ -103,12 +103,12 @@ function AdminRules() {
 
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      <div style={{ background: '#fff', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
-        <h2 style={{ margin: '0 0 6px 0', color: '#0f172a', fontSize: '20px' }}>
-          <i className="fa-solid fa-scale-balanced" style={{ color: '#4f46e5', marginRight: '8px' }}></i>
+      <div style={{ background: 'var(--nm-surface)', padding: '24px', borderRadius: '12px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
+        <h2 style={{ margin: '0 0 6px 0', color: 'var(--nm-text-strong)', fontSize: '20px' }}>
+          <i className="fa-solid fa-scale-balanced" style={{ color: 'var(--nm-accent-text)', marginRight: '8px' }}></i>
           Registration Rules & Conditions
         </h2>
-        <p style={{ margin: '0 0 20px 0', color: '#64748b', fontSize: '13.5px' }}>
+        <p style={{ margin: '0 0 20px 0', color: 'var(--nm-text-muted)', fontSize: '13.5px' }}>
           Yahan add kiye gaye Rules & Conditions user ke printed Registration Paper par automatically show honge.
         </p>
 
@@ -119,9 +119,9 @@ function AdminRules() {
             marginBottom: '18px',
             fontSize: '13.5px',
             fontWeight: '600',
-            background: statusMsg.startsWith('Error') ? '#fef2f2' : '#ecfdf5',
-            color: statusMsg.startsWith('Error') ? '#b91c1c' : '#047857',
-            border: `1px solid ${statusMsg.startsWith('Error') ? '#fecaca' : '#a7f3d0'}`
+            background: statusMsg.startsWith('Error') ? 'var(--nm-danger-soft)' : 'var(--nm-success-soft)',
+            color: statusMsg.startsWith('Error') ? 'var(--nm-danger-text)' : 'var(--nm-success-text)',
+            border: `1px solid ${statusMsg.startsWith('Error') ? 'var(--nm-danger-border)' : 'var(--nm-success-border)'}`
           }}>
             {statusMsg}
           </div>
@@ -130,7 +130,7 @@ function AdminRules() {
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-body)', marginBottom: '6px' }}>
                 Section Heading (Print Title)
               </label>
               <input
@@ -138,12 +138,12 @@ function AdminRules() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="नियम एवं शर्तें (Rules & Conditions)"
-                style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', boxSizing: 'border-box' }}
+                style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '14px', boxSizing: 'border-box' }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-body)', marginBottom: '6px' }}>
                 Sub-heading (Optional)
               </label>
               <input
@@ -151,14 +151,14 @@ function AdminRules() {
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="पंजीकरण एवं साधना प्रवेश हेतु आवश्यक दिशा-निर्देश"
-                style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', boxSizing: 'border-box' }}
+                style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '14px', boxSizing: 'border-box' }}
               />
             </div>
           </div>
 
           {/* Add New Rule */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-body)', marginBottom: '6px' }}>
               Add New Rule / नया नियम जोड़ें
             </label>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -173,7 +173,7 @@ function AdminRules() {
                   }
                 }}
                 placeholder="नया नियम या शर्त यहाँ लिखें..."
-                style={{ flex: 1, minWidth: '220px', padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }}
+                style={{ flex: 1, minWidth: '220px', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '14px' }}
               />
               <button
                 type="button"
@@ -187,32 +187,32 @@ function AdminRules() {
 
           {/* Rules List */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-body)', marginBottom: '8px' }}>
               Active Rules List ({rules.length})
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {rules.length === 0 ? (
-                <div style={{ padding: '16px', background: '#f8fafc', borderRadius: '8px', color: '#64748b', fontSize: '13px', textAlign: 'center', border: '1px dashed #cbd5e1' }}>
+                <div style={{ padding: '16px', background: 'var(--nm-surface-2)', borderRadius: '8px', color: 'var(--nm-text-muted)', fontSize: '13px', textAlign: 'center', border: '1px dashed var(--nm-border-strong)' }}>
                   No rules added yet. Use "+ Add Rule" above to add rules.
                 </div>
               ) : (
                 rules.map((rule, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#f8fafc', padding: '8px 10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                    <span style={{ fontWeight: '700', fontSize: '13px', color: '#4f46e5', minWidth: '26px' }}>
+                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--nm-surface-2)', padding: '8px 10px', borderRadius: '8px', border: '1px solid var(--nm-border)' }}>
+                    <span style={{ fontWeight: '700', fontSize: '13px', color: 'var(--nm-accent-text)', minWidth: '26px' }}>
                       {idx + 1}.
                     </span>
                     <input
                       type="text"
                       value={rule}
                       onChange={(e) => handleRuleChange(idx, e.target.value)}
-                      style={{ flex: 1, padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13.5px', background: '#fff' }}
+                      style={{ flex: 1, padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', fontSize: '13.5px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
                     />
                     <button
                       type="button"
                       disabled={idx === 0}
                       onClick={() => handleMoveRule(idx, -1)}
                       title="Move Up"
-                      style={{ padding: '6px 9px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#fff', cursor: idx === 0 ? 'not-allowed' : 'pointer', opacity: idx === 0 ? 0.4 : 1 }}
+                      style={{ padding: '6px 9px', borderRadius: '6px', border: '1px solid var(--nm-border-strong)', background: 'var(--nm-surface)', color: 'var(--nm-text)', cursor: idx === 0 ? 'not-allowed' : 'pointer', opacity: idx === 0 ? 0.4 : 1 }}
                     >
                       ↑
                     </button>
@@ -221,7 +221,7 @@ function AdminRules() {
                       disabled={idx === rules.length - 1}
                       onClick={() => handleMoveRule(idx, 1)}
                       title="Move Down"
-                      style={{ padding: '6px 9px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#fff', cursor: idx === rules.length - 1 ? 'not-allowed' : 'pointer', opacity: idx === rules.length - 1 ? 0.4 : 1 }}
+                      style={{ padding: '6px 9px', borderRadius: '6px', border: '1px solid var(--nm-border-strong)', background: 'var(--nm-surface)', color: 'var(--nm-text)', cursor: idx === rules.length - 1 ? 'not-allowed' : 'pointer', opacity: idx === rules.length - 1 ? 0.4 : 1 }}
                     >
                       ↓
                     </button>
@@ -229,7 +229,7 @@ function AdminRules() {
                       type="button"
                       onClick={() => handleDeleteRule(idx)}
                       title="Delete Rule"
-                      style={{ padding: '6px 10px', borderRadius: '6px', border: 'none', background: '#fee2e2', color: '#dc2626', cursor: 'pointer', fontWeight: 'bold' }}
+                      style={{ padding: '6px 10px', borderRadius: '6px', border: 'none', background: 'var(--nm-danger-soft)', color: 'var(--nm-danger-text)', cursor: 'pointer', fontWeight: 'bold' }}
                     >
                       <i className="fa-solid fa-trash"></i>
                     </button>
@@ -240,14 +240,14 @@ function AdminRules() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-body)', marginBottom: '6px' }}>
               Declaration / Footer Note (Shown above Signature on Printed Paper)
             </label>
             <textarea
               rows={2}
               value={footerNote}
               onChange={(e) => setFooterNote(e.target.value)}
-              style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '13.5px', boxSizing: 'border-box', fontFamily: 'inherit' }}
+              style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13.5px', boxSizing: 'border-box', fontFamily: 'inherit' }}
             />
           </div>
 
@@ -264,20 +264,20 @@ function AdminRules() {
       </div>
 
       {/* Live Print Preview */}
-      <div style={{ background: '#fff', padding: '22px 24px', borderRadius: '12px', border: '1px solid #cbd5e1' }}>
-        <div style={{ fontSize: '12px', fontWeight: '700', textTransform: 'uppercase', color: '#64748b', marginBottom: '10px', letterSpacing: '0.5px' }}>
+      <div style={{ background: 'var(--nm-surface)', padding: '22px 24px', borderRadius: '12px', border: '1px solid var(--nm-border-strong)' }}>
+        <div style={{ fontSize: '12px', fontWeight: '700', textTransform: 'uppercase', color: 'var(--nm-text-muted)', marginBottom: '10px', letterSpacing: '0.5px' }}>
           Print Paper Preview (नियम एवं शर्तें)
         </div>
-        <div style={{ border: '1px solid #cbd5e1', borderRadius: '8px', padding: '16px 20px', background: '#fafafa' }}>
-          <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#0f172a' }}>{title}</h3>
-          {subtitle && <p style={{ margin: '0 0 12px 0', fontSize: '12.5px', color: '#475569' }}>{subtitle}</p>}
-          <ol style={{ margin: '0 0 14px 18px', padding: 0, fontSize: '13px', color: '#1e293b', lineHeight: '1.7' }}>
+        <div style={{ border: '1px solid var(--nm-border)', borderRadius: '8px', padding: '16px 20px', background: 'var(--nm-surface-2)' }}>
+          <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: 'var(--nm-text-strong)' }}>{title}</h3>
+          {subtitle && <p style={{ margin: '0 0 12px 0', fontSize: '12.5px', color: 'var(--nm-text-muted)' }}>{subtitle}</p>}
+          <ol style={{ margin: '0 0 14px 18px', padding: 0, fontSize: '13px', color: 'var(--nm-text)', lineHeight: '1.7' }}>
             {rules.map((r, i) => (
               <li key={i}>{r}</li>
             ))}
           </ol>
           {footerNote && (
-            <p style={{ margin: '10px 0 0 0', fontSize: '12.5px', fontWeight: '600', color: '#334155', borderTop: '1px dashed #cbd5e1', paddingTop: '10px' }}>
+            <p style={{ margin: '10px 0 0 0', fontSize: '12.5px', fontWeight: '600', color: 'var(--nm-text-body)', borderTop: '1px dashed var(--nm-border-strong)', paddingTop: '10px' }}>
               {footerNote}
             </p>
           )}

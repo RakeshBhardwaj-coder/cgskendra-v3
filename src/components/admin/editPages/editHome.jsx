@@ -4,8 +4,8 @@ import './editHome.css';
 function EditHome({ homeData, setHomeData }) {
   return (
     <div>
-      <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#1e293b', marginBottom: '5px' }}>Home Page Live Layout Editor</h2>
-      <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '20px' }}>Neeche diye gaye preview layout mein directly text badalkar aap home page ko design ke anusaar edit kar sakte hain[cite: 3].</p>
+      <h2 style={{ fontSize: '20px', fontWeight: '700', color: 'var(--nm-text-strong)', marginBottom: '5px' }}>Home Page Live Layout Editor</h2>
+      <p style={{ color: 'var(--nm-text-muted)', fontSize: '13px', marginBottom: '20px' }}>Neeche diye gaye preview layout mein directly text badalkar aap home page ko design ke anusaar edit kar sakte hain[cite: 3].</p>
 
       {/* Live Preview Style Visual Editor Container */}
       <div className="preview-hero-wrapper">

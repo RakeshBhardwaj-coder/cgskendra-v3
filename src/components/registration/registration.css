@@ -1101,6 +1101,66 @@ html.dark .reg-textarea:focus {
   box-shadow: 0 0 0 3.5px rgba(129, 140, 248, 0.2);
 }
 
+html.dark .reg-user-chip {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.dark .reg-back-btn:hover,
+html.dark .reg-btn-ghost:hover,
+html.dark .reg-btn-secondary:hover {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+html.dark .reg-consent-box:hover {
+  background: #1a2438;
+  border-color: #475569;
+}
+
+html.dark .reg-cancel-link {
+  color: #94a3b8;
+}
+
+html.dark .reg-cancel-link:hover {
+  color: #f8fafc;
+}
+
+html.dark .reg-camera-error {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+html.dark .reg-btn-device-cam:not(.is-primary) {
+  background: #1e293b;
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+html.dark .reg-sheet-banner {
+  border-bottom-color: #1e293b;
+}
+
+html.dark .reg-card-muted,
+html.dark .reg-photo-frame {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+html.dark .reg-success-banner {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+html.dark .reg-error-banner {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
 /* Mobile Responsive */
 @media (max-width: 720px) {
   .reg-main {

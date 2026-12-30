@@ -114,7 +114,7 @@ function Dashboard() {
   };
 
   return (
-    <div className="admin-app-container" style={{ display: 'flex', minHeight: '100vh', background: '#f8fafc' }}>
+    <div className="admin-app-container" style={{ display: 'flex', minHeight: '100vh', background: 'var(--nm-bg)' }}>
       <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} currentUser={currentUser} handleSignOut={handleSignOut} />
 
       <div style={{ flex: 1, marginLeft: window.innerWidth > 768 ? '260px' : '0', display: 'flex', flexDirection: 'column' }}>
@@ -122,7 +122,7 @@ function Dashboard() {
 
         <main className="admin-main" style={{ padding: '30px', flex: 1 }}>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: '#4f46e5', fontWeight: 'bold' }}>Verifying Admin Access...</div>
+            <div style={{ textAlign: 'center', padding: '60px', color: 'var(--nm-accent-text)', fontWeight: 'bold' }}>Verifying Admin Access...</div>
           ) : (
             <>
               {activeSection === 'overview' && (

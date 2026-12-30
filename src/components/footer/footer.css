@@ -166,3 +166,22 @@
     gap: 8px;
   }
 }
+
+/* Night Mode */
+html.dark .footer {
+  background-color: #070b14;
+  border-top-color: #3b82f6;
+}
+
+html.dark .footer-youtube {
+  background: #111827;
+  border-color: #1f2937;
+}
+
+html.dark .footer-youtube:hover {
+  background: #1e293b;
+}
+
+html.dark .footer-bottom {
+  border-top-color: #1e293b;
+}

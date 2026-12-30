@@ -304,3 +304,69 @@
   }
 
 }
+
+/* Night Mode */
+html.dark .aboutus-section {
+  background: #0b1120;
+  color: #f1f5f9;
+}
+
+html.dark .aboutus-youtube {
+  background: rgba(220, 38, 38, 0.1);
+  border-top-color: rgba(248, 113, 113, 0.25);
+  border-bottom-color: rgba(248, 113, 113, 0.25);
+}
+
+html.dark .aboutus-youtube-info h3 {
+  color: #f8fafc;
+}
+
+html.dark .aboutus-youtube-info p {
+  color: #cbd5e1;
+}
+
+html.dark .aboutus-mission {
+  background: #0b1120;
+}
+
+html.dark .aboutus-mission-card {
+  background: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .aboutus-om {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #1e293b;
+  color: #60a5fa;
+}
+
+html.dark .aboutus-tag {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.32);
+  color: #93c5fd;
+}
+
+html.dark .aboutus-mission-content h2 {
+  color: #f8fafc;
+}
+
+html.dark .aboutus-mission-content p {
+  color: #cbd5e1;
+}
+
+html.dark .aboutus-mission-content a {
+  color: #60a5fa;
+}
+
+html.dark .aboutus-contact-section {
+  background: #0f172a;
+}
+
+html.dark .aboutus-contact-section h2 {
+  color: #f8fafc;
+}
+
+html.dark .aboutus-contact-section > p {
+  color: #94a3b8;
+}

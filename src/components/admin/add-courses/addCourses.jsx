@@ -245,8 +245,8 @@ function AddCourses({ courses, categories, fetchAdminData }) {
             </div>
           </div>
 
-          <div className="field full" style={{ background: '#f0fdf4', padding: '15px', borderRadius: '8px', border: '1px dashed #22c55e' }}>
-            <label style={{ color: '#15803d', fontWeight: 'bold' }}>
+          <div className="field full" style={{ background: 'var(--nm-success-soft)', padding: '15px', borderRadius: '8px', border: '1px dashed var(--nm-success-border)' }}>
+            <label style={{ color: 'var(--nm-success-text)', fontWeight: 'bold' }}>
               🔒 Purchased Exclusive Content (Will be Encrypted in DB)
             </label>
             <div className="quill-editor-wrapper" style={{ marginTop: '8px' }}>
@@ -288,7 +288,7 @@ function AddCourses({ courses, categories, fetchAdminData }) {
         </div>
 
         {/* 🌟 Filters & Search Bar Section */}
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', background: '#fff', padding: '12px', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', padding: '12px', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
           
           {/* Search Box */}
           <input 
@@ -296,14 +296,14 @@ function AddCourses({ courses, categories, fetchAdminData }) {
             placeholder="🔍 Search course by title..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ flex: '1', minWidth: '200px', padding: '8px 12px', borderRadius: '6px', border: '1px solid #ccc' }}
+            style={{ flex: '1', minWidth: '200px', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
           />
 
           {/* Category Filter Dropdown */}
           <select 
             value={selectedCatFilter}
             onChange={(e) => setSelectedCatFilter(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #ccc', background: '#fff', minWidth: '150px' }}
+            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', minWidth: '150px' }}
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -315,7 +315,7 @@ function AddCourses({ courses, categories, fetchAdminData }) {
           <select 
             value={priceFilter} 
             onChange={(e) => setPriceFilter(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #ccc', background: '#fff', minWidth: '150px' }}
+            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', minWidth: '150px' }}
           >
             <option value="">Sort: Default</option>
             <option value="low-to-high">Price: Low to High (₹)</option>

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore';
 import { auth, db } from '../../firebase.js';
+import ThemeToggle from '../common/ThemeToggle.jsx';
 import './registration.css';
 
 const FALLBACK_SADHNA_COURSES = [
@@ -605,6 +606,7 @@ function RegistrationForm() {
           </Link>
 
           <div className="reg-header-actions">
+            <ThemeToggle variant="compact" />
             {currentUser && (
               <>
                 <span className="reg-user-chip" title={currentUser.email}>
