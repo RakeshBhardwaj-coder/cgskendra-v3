@@ -1,5 +1,5 @@
 /* =========================================================
-   INDIAN DIYA BAATI LAMP LOGIN DESIGN
+   INDIAN DIYA BAATI LAMP LOGIN DESIGN (BLUE THEME)
    ========================================================= */
 
 .diya-login-page {
@@ -14,13 +14,13 @@
   padding: 28px 20px;
   overflow-x: hidden;
   font-family: var(--font-sans);
-  background-color: #0d0806;
-  color: #f3eadf;
+  background-color: #050b18;
+  color: #e8f1ff;
   transition: background-color 480ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .diya-login-page.theme-lit {
-  background-color: #160d07;
+  background-color: #08142b;
 }
 
 .sanctum-backdrop {
@@ -29,15 +29,15 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 28% 54%, rgba(120, 62, 18, 0.14) 0%, rgba(13, 8, 6, 0.94) 62%),
-    linear-gradient(140deg, #0d0806 0%, #140c08 100%);
+    radial-gradient(circle at 28% 54%, rgba(37, 99, 235, 0.16) 0%, rgba(5, 11, 24, 0.94) 62%),
+    linear-gradient(140deg, #050b18 0%, #0a152e 100%);
   transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), background 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .diya-login-page.theme-lit .sanctum-backdrop {
   background:
-    radial-gradient(circle at 30% 52%, rgba(245, 158, 11, 0.24) 0%, rgba(180, 83, 9, 0.14) 36%, rgba(20, 11, 6, 0.96) 76%),
-    linear-gradient(140deg, #1b0f07 0%, #0f0906 100%);
+    radial-gradient(circle at 29% 46%, rgba(245, 158, 11, 0.14) 0%, rgba(37, 99, 235, 0.22) 28%, rgba(8, 20, 43, 0.96) 72%),
+    linear-gradient(140deg, #0a1936 0%, #050c1c 100%);
 }
 
 .diya-login-shell {
@@ -60,11 +60,11 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 18px;
+  gap: 8px;
 }
 
 .sanctum-brand-block {
-  max-width: 460px;
+  max-width: 480px;
 }
 
 .sanctum-brand-name {
@@ -72,41 +72,41 @@
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #b78d62;
+  color: #7fa6e8;
   margin-bottom: 10px;
   transition: color 360ms ease;
 }
 
 .theme-lit .sanctum-brand-name {
-  color: #fbbf24;
+  color: #60a5fa;
 }
 
 .sanctum-headline {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-size: clamp(2.1rem, 3.5vw, 3.15rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  color: #dfd3c3;
-  margin: 0 0 12px 0;
+  color: #dbeafe;
+  margin: 0;
   transition: color 360ms ease;
 }
 
 .theme-lit .sanctum-headline {
-  color: #fff7e6;
+  color: #f8fbff;
 }
 
 .sanctum-subtext {
   font-size: 15px;
   line-height: 1.6;
-  color: #9e8c7a;
+  color: #8ba3c7;
   margin: 0;
   transition: color 360ms ease;
 }
 
 .theme-lit .sanctum-subtext {
-  color: #e6d3b8;
+  color: #bfdbfe;
 }
 
 /* Diya Stage */
@@ -130,9 +130,9 @@
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(253, 224, 71, 0.36) 0%,
-    rgba(245, 158, 11, 0.2) 38%,
-    rgba(217, 119, 6, 0.06) 66%,
+    rgba(253, 224, 71, 0.28) 0%,
+    rgba(249, 115, 22, 0.16) 30%,
+    rgba(59, 130, 246, 0.16) 56%,
     rgba(0, 0, 0, 0) 78%
   );
   opacity: 0;
@@ -158,13 +158,13 @@
 
 .diya-floor-reflection {
   position: absolute;
-  bottom: 42px;
+  bottom: 18px;
   left: 50%;
   width: 280px;
   height: 54px;
   transform: translateX(-50%);
   border-radius: 9999px;
-  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.32) 0%, rgba(245, 158, 11, 0) 75%);
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.36) 0%, rgba(59, 130, 246, 0) 75%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 420ms ease;
@@ -197,7 +197,7 @@
 }
 
 .diya-interactive-btn:focus-visible {
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.65);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.65);
 }
 
 .diya-svg {
@@ -257,7 +257,7 @@
   height: 4px;
   border-radius: 9999px;
   background: #fde047;
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.9);
   opacity: 0;
 }
 
@@ -267,63 +267,8 @@
 .diya-stage.is-lit .ember-4 { left: 56%; animation: emberFloat 4.4s ease-out infinite 2.1s; }
 .diya-stage.is-lit .ember-5 { left: 43%; animation: emberFloat 3.9s ease-out infinite 2.7s; }
 
-/* Diya Control Button */
-.diya-control-bar {
-  position: relative;
-  z-index: 3;
-  margin-top: 6px;
-}
-
-.diya-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 10px 22px;
-  border-radius: 12px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.diya-toggle-btn.unlit {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fde68a;
-  border: 1px solid rgba(251, 191, 36, 0.38);
-}
-
-.diya-toggle-btn.unlit:hover {
-  background: rgba(245, 158, 11, 0.24);
-  border-color: rgba(251, 191, 36, 0.65);
-  transform: translateY(-1px);
-}
-
-.diya-toggle-btn.lit {
-  background: rgba(255, 251, 235, 0.1);
-  color: #fde68a;
-  border: 1px solid rgba(251, 191, 36, 0.28);
-}
-
-.diya-toggle-btn.lit:hover {
-  background: rgba(255, 251, 235, 0.18);
-  border-color: rgba(251, 191, 36, 0.5);
-}
-
-.diya-toggle-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.6);
-}
-
-.diya-toggle-flame-icon {
-  color: #f59e0b;
-}
-
 /* =========================================================
-   RIGHT COLUMN: LOGIN CARD (TWILIGHT vs ILLUMINATED)
+   RIGHT COLUMN: LOGIN CARD (MIDNIGHT BLUE vs ILLUMINATED)
    ========================================================= */
 
 .login-card-column {
@@ -343,22 +288,22 @@
     color 360ms ease;
 }
 
-/* Unlit Twilight Card State */
+/* Unlit Midnight Blue Card State */
 .login-card.card-unlit {
-  background: #17110d;
-  border: 1px solid rgba(180, 130, 82, 0.22);
+  background: #0d172b;
+  border: 1px solid rgba(96, 165, 250, 0.22);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
-  color: #ede2d4;
+  color: #e2e8f0;
 }
 
-/* Lit Illuminated Parchment Card State */
+/* Lit Illuminated Ice-Blue Card State */
 .login-card.card-lit {
-  background: #fffcf5;
-  border: 1px solid rgba(217, 119, 6, 0.32);
+  background: #f5f9ff;
+  border: 1px solid rgba(59, 130, 246, 0.34);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 42px rgba(245, 158, 11, 0.22);
-  color: #23170d;
+    0 0 42px rgba(56, 189, 248, 0.24);
+  color: #0f172a;
 }
 
 .login-header {
@@ -378,11 +323,11 @@
   font-size: 14px;
   line-height: 1.5;
   margin: 0;
-  color: #a49382;
+  color: #94a3b8;
 }
 
 .card-lit .login-header p {
-  color: #6b533e;
+  color: #475569;
 }
 
 /* Error Alert */
@@ -444,11 +389,11 @@
 .input-group label {
   font-size: 13px;
   font-weight: 600;
-  color: #c8b8a6;
+  color: #cbd5e1;
 }
 
 .card-lit .input-group label {
-  color: #463222;
+  color: #1e293b;
 }
 
 .label-row {
@@ -466,13 +411,13 @@
 .field-icon {
   position: absolute;
   left: 14px;
-  color: #8c7a69;
+  color: #64748b;
   font-size: 14px;
   pointer-events: none;
 }
 
 .card-lit .field-icon {
-  color: #9c7b5c;
+  color: #3b82f6;
 }
 
 .input-field-wrapper input {
@@ -487,28 +432,28 @@
 }
 
 .card-unlit .input-field-wrapper input {
-  background: #211913;
-  border: 1px solid rgba(180, 130, 82, 0.25);
-  color: #f6ede2;
+  background: #13223d;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  color: #f0f7ff;
 }
 
 .card-unlit .input-field-wrapper input::placeholder {
-  color: #837261;
+  color: #7890b5;
 }
 
 .card-lit .input-field-wrapper input {
-  background: #f8f2e7;
-  border: 1px solid #e4d5c1;
-  color: #23170d;
+  background: #eaf2ff;
+  border: 1px solid #bfd5f8;
+  color: #0f172a;
 }
 
 .card-lit .input-field-wrapper input::placeholder {
-  color: #9b846d;
+  color: #64748b;
 }
 
 .input-field-wrapper input:focus {
-  border-color: #d97706;
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
 .card-lit .input-field-wrapper input:focus {
@@ -522,7 +467,7 @@
   height: 34px;
   border: none;
   background: transparent;
-  color: #8c7a69;
+  color: #64748b;
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
@@ -532,13 +477,13 @@
 }
 
 .password-visibility-btn:hover {
-  color: #d97706;
-  background: rgba(217, 119, 6, 0.08);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
 }
 
 .password-visibility-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.5);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.5);
 }
 
 /* Primary Submit CTA */
@@ -562,25 +507,25 @@
 }
 
 .card-unlit .login-submit-btn {
-  background: #7c4a1d;
-  color: #fef3c7;
+  background: #1e40af;
+  color: #eff6ff;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .card-unlit .login-submit-btn:hover:not(:disabled) {
-  background: #925823;
+  background: #1d4ed8;
   transform: translateY(-1px);
 }
 
 .card-lit .login-submit-btn {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.3);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.32);
 }
 
 .card-lit .login-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-  box-shadow: 0 10px 24px rgba(194, 65, 12, 0.36);
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+  box-shadow: 0 10px 24px rgba(30, 64, 175, 0.38);
   transform: translateY(-1px);
 }
 
@@ -595,7 +540,7 @@
 
 .login-submit-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.55);
 }
 
 .btn-loading {
@@ -611,7 +556,7 @@
   gap: 12px;
   margin: 18px 0;
   font-size: 12.5px;
-  color: #837261;
+  color: #7890b5;
 }
 
 .login-divider::before,
@@ -619,16 +564,16 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(180, 130, 82, 0.2);
+  background: rgba(96, 165, 250, 0.2);
 }
 
 .card-lit .login-divider {
-  color: #8d745d;
+  color: #64748b;
 }
 
 .card-lit .login-divider::before,
 .card-lit .login-divider::after {
-  background: #e6d7c3;
+  background: #cfe0f9;
 }
 
 /* Google Sign-In Button */
@@ -650,25 +595,25 @@
 }
 
 .card-unlit .google-signin-btn {
-  background: #231a14;
-  border: 1px solid rgba(180, 130, 82, 0.28);
-  color: #f3eadf;
+  background: #13223d;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: #e8f1ff;
 }
 
 .card-unlit .google-signin-btn:hover:not(:disabled) {
-  background: #2d2119;
-  border-color: rgba(245, 158, 11, 0.45);
+  background: #1b2f54;
+  border-color: rgba(96, 165, 250, 0.5);
 }
 
 .card-lit .google-signin-btn {
   background: #ffffff;
-  border: 1px solid #dfd0bc;
-  color: #23170d;
+  border: 1px solid #c5daf8;
+  color: #0f172a;
 }
 
 .card-lit .google-signin-btn:hover:not(:disabled) {
-  background: #fdf8ef;
-  border-color: #c28e54;
+  background: #eff6ff;
+  border-color: #60a5fa;
 }
 
 .google-signin-btn .fa-google {
@@ -682,7 +627,7 @@
 
 .google-signin-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
 }
 
 /* Sign Up / Sign In Switch */
@@ -690,11 +635,11 @@
   text-align: center;
   margin-top: 18px;
   font-size: 14px;
-  color: #a49382;
+  color: #94a3b8;
 }
 
 .card-lit .auth-toggle-text {
-  color: #6b533e;
+  color: #475569;
 }
 
 .auth-switch-link {
@@ -705,17 +650,17 @@
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  color: #fbbf24;
+  color: #60a5fa;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .card-lit .auth-switch-link {
-  color: #b45309;
+  color: #1d4ed8;
 }
 
 .auth-switch-link:focus-visible {
-  outline: 2px solid #f59e0b;
+  outline: 2px solid #3b82f6;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -724,12 +669,12 @@
 .login-footer {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid rgba(180, 130, 82, 0.18);
+  border-top: 1px solid rgba(96, 165, 250, 0.18);
   text-align: center;
 }
 
 .card-lit .login-footer {
-  border-top-color: #ecdecb;
+  border-top-color: #dbeafe;
 }
 
 .back-home-btn {
@@ -737,7 +682,7 @@
   border: none;
   padding: 6px 12px;
   border-radius: 8px;
-  color: #a49382;
+  color: #94a3b8;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
@@ -750,21 +695,21 @@
 }
 
 .card-lit .back-home-btn {
-  color: #6b533e;
+  color: #475569;
 }
 
 .back-home-btn:hover {
-  color: #fbbf24;
+  color: #60a5fa;
 }
 
 .card-lit .back-home-btn:hover {
-  color: #b45309;
-  background: rgba(180, 83, 9, 0.08);
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.08);
 }
 
 .back-home-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.55);
 }
 
 /* =========================================================
