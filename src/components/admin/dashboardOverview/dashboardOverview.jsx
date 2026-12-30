@@ -245,19 +245,19 @@ function DashboardOverview({ setActiveTab }) {
       {/* RECENT COURSES SECTION USING TOTAL PAYMENT DETAILS */}
       <div style={{ marginTop: '30px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3 style={{ color: '#1e293b', fontSize: '20px' }}>Recent Courses Overview</h3>
+          <h3 style={{ color: 'var(--nm-text-strong)', fontSize: '20px' }}>Recent Courses Overview</h3>
           <button 
             onClick={() => setActiveTab && setActiveTab('courses')} 
-            style={{ background: 'none', border: 'none', color: '#4f46e5', fontWeight: 'bold', cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: 'var(--nm-accent-text)', fontWeight: 'bold', cursor: 'pointer' }}
           >
             View All →
           </button>
         </div>
 
         {loading ? (
-          <p style={{ color: '#64748b' }}>Loading courses...</p>
+          <p style={{ color: 'var(--nm-text-muted)' }}>Loading courses...</p>
         ) : courses.length === 0 ? (
-          <p style={{ color: '#64748b' }}>No courses found.</p>
+          <p style={{ color: 'var(--nm-text-muted)' }}>No courses found.</p>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {courses.slice(0, 4).map((course) => (
@@ -265,8 +265,8 @@ function DashboardOverview({ setActiveTab }) {
                 key={course.id}
                 course={course}
                 badgeText={course.price || 'Free'}
-                badgeBg="#e0e7ff"
-                badgeColor="#4f46e5"
+                badgeBg="var(--nm-accent-soft)"
+                badgeColor="var(--nm-accent-text)"
                 buttonText="View Course Details 🔍"
                 buttonBg="#4f46e5"
                 onActionClick={() => setActiveTab && setActiveTab('courses')}

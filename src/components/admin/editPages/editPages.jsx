@@ -77,102 +77,102 @@ function EditPages() {
   }
 
   return (
-    <div style={{ padding: '20px', maxWidth: '800px', background: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-      <h2 style={{ marginBottom: '20px', color: '#1e293b' }}>Edit Home Page Content</h2>
+    <div style={{ padding: '20px', maxWidth: '800px', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
+      <h2 style={{ marginBottom: '20px', color: 'var(--nm-text-strong)' }}>Edit Home Page Content</h2>
       
       <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>Top Badge Text:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>Top Badge Text:</label>
           <input 
             type="text" 
             value={badgeText} 
             onChange={(e) => setBadgeText(e.target.value)} 
             placeholder="जैसे: छत्तीसगढ़ ग्रामीण साधना केंद्र द्वारा संचालित"
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
             required
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>Main Title Heading:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>Main Title Heading:</label>
           <input 
             type="text" 
             value={mainTitle} 
             onChange={(e) => setMainTitle(e.target.value)} 
             placeholder="जैसे: प्रामाणिक ग्रामीण साधना मार्गदर्शन"
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
             required
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>Highlight Text (Blue Sub-heading):</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>Highlight Text (Blue Sub-heading):</label>
           <input 
             type="text" 
             value={highlightText} 
             onChange={(e) => setHighlightText(e.target.value)} 
             placeholder="जैसे: गुरु कृपा से सिद्धि तक"
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
             required
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>Description Paragraph:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>Description Paragraph:</label>
           <textarea 
             rows="4" 
             value={description} 
             onChange={(e) => setDescription(e.target.value)} 
             placeholder="होम पेज का विवरण लिखें..."
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontFamily: 'inherit' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box', fontFamily: 'inherit' }}
             required
           />
         </div>
 
-        <hr style={{ margin: '15px 0', border: '0', borderTop: '1px solid #e2e8f0' }} />
-        <h3 style={{ fontSize: '16px', color: '#1e293b' }}>Social Media Links</h3>
+        <hr style={{ margin: '15px 0', border: '0', borderTop: '1px solid var(--nm-border)' }} />
+        <h3 style={{ fontSize: '16px', color: 'var(--nm-text-strong)' }}>Social Media Links</h3>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>YouTube Link:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>YouTube Link:</label>
           <input 
             type="url" 
             value={youtubeLink} 
             onChange={(e) => setYoutubeLink(e.target.value)} 
             placeholder="https://youtube.com/..."
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>WhatsApp Link:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>WhatsApp Link:</label>
           <input 
             type="url" 
             value={whatsappLink} 
             onChange={(e) => setWhatsappLink(e.target.value)} 
             placeholder="https://whatsapp.com/..."
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>Instagram Link:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>Instagram Link:</label>
           <input 
             type="url" 
             value={instagramLink} 
             onChange={(e) => setInstagramLink(e.target.value)} 
             placeholder="https://instagram.com/..."
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px' }}>Facebook Link:</label>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px', fontSize: '14px', color: 'var(--nm-text-body)' }}>Facebook Link:</label>
           <input 
             type="url" 
             value={facebookLink} 
             onChange={(e) => setFacebookLink(e.target.value)} 
             placeholder="https://facebook.com/..."
-            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
           />
         </div>
 

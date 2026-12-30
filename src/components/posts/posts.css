@@ -489,6 +489,65 @@ html.dark .posts-subscribe-info span {
   color: #e0e7ff;
 }
 
+html.dark .posts-badge,
+html.dark .posts-tag {
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #a5b4fc;
+}
+
+html.dark .posts-price-tag {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+html.dark .posts-counter {
+  color: #cbd5e1;
+}
+
+html.dark .posts-media {
+  background: #1a2438;
+}
+
+html.dark .posts-nav-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: #818cf8;
+  color: #c7d2fe;
+}
+
+html.dark .posts-readmore-btn:hover {
+  background: #334155;
+  border-color: #475569;
+}
+
+html.dark .posts-dot {
+  background: #334155;
+}
+
+html.dark .posts-dot.active {
+  background: #818cf8;
+}
+
+html.dark .posts-subscribe-inputs input {
+  background: #0f172a;
+  border-color: #4338ca;
+  color: #f8fafc;
+}
+
+html.dark .posts-subscribe-msg {
+  color: #6ee7b7;
+}
+
+html.dark .posts-modal-close {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .posts-modal-overlay {
+  background: rgba(2, 6, 23, 0.78);
+}
+
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .posts-section {

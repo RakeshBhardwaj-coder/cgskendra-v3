@@ -362,11 +362,11 @@ function SadhnaFullDetails({
   const getRoleBadgeStyle = (role) => {
     switch ((role || '').toLowerCase()) {
       case 'admin':
-        return { background: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca' };
+        return { background: 'var(--nm-danger-bg)', color: 'var(--nm-danger-text)', border: '1px solid var(--nm-danger-border)' };
       case 'manager':
-        return { background: '#fef3c7', color: '#d97706', border: '1px solid #fde68a' };
+        return { background: 'var(--nm-warning-bg)', color: 'var(--nm-warning-text)', border: '1px solid var(--nm-warning-border)' };
       default:
-        return { background: '#e0e7ff', color: '#4f46e5', border: '1px solid #c7d2fe' };
+        return { background: 'var(--nm-accent-soft)', color: 'var(--nm-accent-text)', border: '1px solid var(--nm-accent-border)' };
     }
   };
 
@@ -374,20 +374,20 @@ function SadhnaFullDetails({
     <div style={{ marginTop: '20px', minHeight: '80vh', padding: '0 10px', width: '100%', boxSizing: 'border-box' }}>
       
       {/* BREADCRUMB */}
-      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', padding: '12px 18px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: 'clamp(12px, 2vw, 14px)' }}>
-        <span style={{ cursor: 'pointer', color: '#4f46e5', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={goToSubcategoriesView}>
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', padding: '12px 18px', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', borderRadius: '8px', fontSize: 'clamp(12px, 2vw, 14px)' }}>
+        <span style={{ cursor: 'pointer', color: 'var(--nm-accent)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={goToSubcategoriesView}>
           <i className="fa-solid fa-house"></i> Home
         </span>
-        <span style={{ color: '#94a3b8' }}>/</span>
-        <span style={{ cursor: 'pointer', color: '#4f46e5', fontWeight: '600' }} onClick={goToSubcategoriesView}>
+        <span style={{ color: 'var(--nm-text-subtle)' }}>/</span>
+        <span style={{ cursor: 'pointer', color: 'var(--nm-accent)', fontWeight: '600' }} onClick={goToSubcategoriesView}>
           {currentActiveCourse?.courseCategoryName || currentActiveCourse?.categoryName || selectedCategory?.name || 'Category'}
         </span>
-        <span style={{ color: '#94a3b8' }}>/</span>
-        <span style={{ cursor: 'pointer', color: '#4f46e5', fontWeight: '600' }} onClick={goToCoursesListView}>
+        <span style={{ color: 'var(--nm-text-subtle)' }}>/</span>
+        <span style={{ cursor: 'pointer', color: 'var(--nm-accent)', fontWeight: '600' }} onClick={goToCoursesListView}>
           {currentActiveCourse?.subCategory || selectedSubCategoryName || 'Subcategory'}
         </span>
-        <span style={{ color: '#94a3b8' }}>/</span>
-        <span style={{ color: '#1e293b', fontWeight: '700', wordBreak: 'break-word' }}>
+        <span style={{ color: 'var(--nm-text-subtle)' }}>/</span>
+        <span style={{ color: 'var(--nm-text-strong)', fontWeight: '700', wordBreak: 'break-word' }}>
           {currentActiveCourse?.title}
         </span>
       </div>
@@ -397,20 +397,20 @@ function SadhnaFullDetails({
         <button onClick={goToCoursesListView} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px', backgroundColor: '#4f46e5', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: 'clamp(12px, 2vw, 13px)' }}>
           <i className="fa-solid fa-arrow-left"></i> Back to Courses List
         </button>
-        <button onClick={goToSubcategoriesView} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: 'clamp(12px, 2vw, 13px)' }}>
+        <button onClick={goToSubcategoriesView} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px', backgroundColor: 'var(--nm-surface-2)', color: 'var(--nm-text-body)', border: '1px solid var(--nm-border-strong)', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: 'clamp(12px, 2vw, 13px)' }}>
           <i className="fa-solid fa-layer-group"></i> Back to All Subcategories
         </button>
       </div>
 
       {/* ARTICLE BOX */}
-      <div style={{ background: '#fff', padding: 'clamp(15px, 3vw, 30px)', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)', wordBreak: 'break-word' }}>
+      <div style={{ background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', padding: 'clamp(15px, 3vw, 30px)', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.08)', wordBreak: 'break-word', color: 'var(--nm-text)' }}>
         <div style={{ marginBottom: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-          <span style={{ background: '#e0e7ff', color: '#4f46e5', padding: '4px 12px', borderRadius: '20px', fontSize: 'clamp(11px, 2vw, 12px)', fontWeight: 'bold' }}>
+          <span style={{ background: 'var(--nm-accent-soft)', color: 'var(--nm-accent-text)', border: '1px solid var(--nm-accent-border)', padding: '4px 12px', borderRadius: '20px', fontSize: 'clamp(11px, 2vw, 12px)', fontWeight: 'bold' }}>
             {currentActiveCourse?.courseCategoryName || currentActiveCourse?.categoryName} / {currentActiveCourse?.subCategory}
           </span>
           
           {isUserLoggedIn ? (
-            <span style={{ background: '#dcfce7', color: '#15803d', padding: '4px 12px', borderRadius: '20px', fontSize: 'clamp(11px, 2vw, 12px)', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <span style={{ background: 'var(--nm-success-bg)', color: 'var(--nm-success-text)', border: '1px solid var(--nm-success-border)', padding: '4px 12px', borderRadius: '20px', fontSize: 'clamp(11px, 2vw, 12px)', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
               <i className="fa-solid fa-circle-check"></i> Logged in: {currentUser?.email}
             </span>
           ) : (
@@ -427,7 +427,7 @@ function SadhnaFullDetails({
             <button 
               type="button"
               onClick={handleCourseLike} 
-              style={{ background: hasLiked ? '#fee2e2' : '#f3f4f6', color: '#dc2626', border: '1px solid #fecaca', padding: '6px 14px', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', fontSize: 'clamp(11px, 2vw, 13px)', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{ background: hasLiked ? 'var(--nm-danger-bg)' : 'var(--nm-surface-2)', color: 'var(--nm-danger-text)', border: '1px solid var(--nm-danger-border)', padding: '6px 14px', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', fontSize: 'clamp(11px, 2vw, 13px)', display: 'flex', alignItems: 'center', gap: '6px' }}
             >
               <i className={hasLiked ? "fa-solid fa-heart" : "fa-regular fa-heart"}></i> Like ({likesCount})
             </button>
@@ -437,13 +437,13 @@ function SadhnaFullDetails({
               disabled={actionLoading}
               onClick={handleFavoriteClick} 
               style={{ 
-                background: isFavorite ? '#fef3c7' : '#f3f4f6', 
-                color: isFavorite ? '#d97706' : '#374151', 
-                border: isFavorite ? '1px solid #f59e0b' : '1px solid #d1d5db', 
+                background: isFavorite ? 'var(--nm-warning-bg)' : 'var(--nm-surface-2)', 
+                color: isFavorite ? 'var(--nm-warning-text)' : 'var(--nm-text-body)', 
+                border: isFavorite ? '1px solid #f59e0b' : '1px solid var(--nm-border-strong)', 
                 padding: '6px 14px', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', fontSize: 'clamp(11px, 2vw, 13px)', display: 'flex', alignItems: 'center', gap: '6px' 
               }}
             >
-              <i className="fa-solid fa-star" style={{ color: isFavorite ? '#f59e0b' : '#94a3b8' }}></i> 
+              <i className="fa-solid fa-star" style={{ color: isFavorite ? '#f59e0b' : 'var(--nm-text-subtle)' }}></i> 
               {isFavorite ? 'Favorited' : 'Add to Favorite'}
             </button>
 
@@ -462,17 +462,17 @@ function SadhnaFullDetails({
           </div>
         </div>
 
-        <h1 style={{ fontSize: 'clamp(20px, 4vw, 28px)', color: '#1f2937', marginBottom: '10px' }}>{currentActiveCourse?.title}</h1>
-        <span style={{ margin: '15px 0', display: 'block', fontSize: 'clamp(18px, 3vw, 22px)', fontWeight: 'bold', color: '#4f46e5' }}>
+        <h1 style={{ fontSize: 'clamp(20px, 4vw, 28px)', color: 'var(--nm-text)', marginBottom: '10px' }}>{currentActiveCourse?.title}</h1>
+        <span style={{ margin: '15px 0', display: 'block', fontSize: 'clamp(18px, 3vw, 22px)', fontWeight: 'bold', color: 'var(--nm-accent)' }}>
           {currentActiveCourse?.price ? (currentActiveCourse.price.toString().startsWith('₹') ? currentActiveCourse.price : `₹${currentActiveCourse.price}`) : `₹${currentActiveCourse?.fee || 0}`}
         </span>
 
         {showPurchaseModal && (
-          <div style={{ background: '#fef3c7', border: '1px solid #f59e0b', padding: '20px', borderRadius: '10px', margin: '20px 0' }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#b45309', fontSize: '18px' }}>
+          <div style={{ background: 'var(--nm-warning-bg)', border: '1px solid var(--nm-warning-border)', padding: '20px', borderRadius: '10px', margin: '20px 0' }}>
+            <h3 style={{ margin: '0 0 10px 0', color: 'var(--nm-warning-text)', fontSize: '18px' }}>
               <i className="fa-solid fa-hourglass-half"></i> Purchase Request Sent (Pending Verification)
             </h3>
-            <p style={{ margin: '0 0 10px 0', fontSize: '14px', color: '#92400e', lineHeight: '1.6' }}>
+            <p style={{ margin: '0 0 10px 0', fontSize: '14px', color: 'var(--nm-warning-text)', lineHeight: '1.6' }}>
               Aapki request root collection <strong>'purchases'</strong> mein <strong>Pending Verification</strong> status ke sath save ho gayi hai.
             </p>
             <button 
@@ -494,12 +494,12 @@ function SadhnaFullDetails({
         </div>
 
         {/* PUBLIC DESCRIPTION */}
-        <div dangerouslySetInnerHTML={{ __html: currentActiveCourse?.rawDescription || currentActiveCourse?.description || currentActiveCourse?.fullDescription || '' }} style={{ margin: '20px 0', lineHeight: '1.8', color: '#374151', fontSize: 'clamp(14px, 2vw, 16px)' }} />
+        <div dangerouslySetInnerHTML={{ __html: currentActiveCourse?.rawDescription || currentActiveCourse?.description || currentActiveCourse?.fullDescription || '' }} style={{ margin: '20px 0', lineHeight: '1.8', color: 'var(--nm-text-body)', fontSize: 'clamp(14px, 2vw, 16px)' }} />
 
         {/* LOCKED / BLURRED DECRYPTED PURCHASED CONTENT (CENTERED & RESPONSIVE) */}
-        <div style={{ marginTop: '25px', position: 'relative', borderRadius: '10px', overflow: 'hidden', border: '1px solid #cbd5e1' }}>
-          <div style={{ padding: '20px', background: '#f8fafc', textAlign: 'center' }}>
-            <div style={{ fontSize: '14px', color: '#1e293b', marginBottom: '10px', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+        <div style={{ marginTop: '25px', position: 'relative', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--nm-border-strong)' }}>
+          <div style={{ padding: '20px', background: 'var(--nm-surface-2)', textAlign: 'center', color: 'var(--nm-text-strong)' }}>
+            <div style={{ fontSize: '14px', color: 'var(--nm-text-strong)', marginBottom: '10px', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
               <i className={isPurchased ? "fa-solid fa-lock-open" : "fa-solid fa-lock"} style={{ color: isPurchased ? '#059669' : '#dc2626' }}></i> 
               {isPurchased ? 'Unlocked Decrypted Exclusive Content:' : 'Exclusive Purchased Content (Locked):'}
             </div>
@@ -527,8 +527,8 @@ function SadhnaFullDetails({
           </div>
 
           {!isPurchased && (
-            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(255, 255, 255, 0.82)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '15px', textAlign: 'center', backdropFilter: 'blur(3px)', zIndex: 2 }}>
-              <span style={{ fontSize: 'clamp(13px, 2vw, 14px)', fontWeight: 'bold', color: '#b91c1c', marginBottom: '8px' }}>
+            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'var(--nm-overlay-lock)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '15px', textAlign: 'center', backdropFilter: 'blur(3px)', zIndex: 2 }}>
+              <span style={{ fontSize: 'clamp(13px, 2vw, 14px)', fontWeight: 'bold', color: 'var(--nm-danger-text)', marginBottom: '8px' }}>
                 🔒 Yeh content locked hai. Pura access pane ke liye course purchase karein!
               </span>
               <button 
@@ -542,14 +542,14 @@ function SadhnaFullDetails({
         </div>
 
         {/* COMMENTS SECTION WITH ROLE TAGS */}
-        <div style={{ marginTop: '40px', borderTop: '1px solid #e5e7eb', paddingTop: '25px' }}>
-          <h3 style={{ fontSize: 'clamp(16px, 2.5vw, 18px)', color: '#1e293b', marginBottom: '20px' }}>Discussion & Comments ({comments.length})</h3>
+        <div style={{ marginTop: '40px', borderTop: '1px solid var(--nm-border)', paddingTop: '25px' }}>
+          <h3 style={{ fontSize: 'clamp(16px, 2.5vw, 18px)', color: 'var(--nm-text-strong)', marginBottom: '20px' }}>Discussion & Comments ({comments.length})</h3>
 
           {/* Comment Form */}
           {isUserLoggedIn ? (
-            <form onSubmit={handlePostComment} style={{ background: '#f8fafc', padding: '20px', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '30px', boxSizing: 'border-box' }}>
+            <form onSubmit={handlePostComment} style={{ background: 'var(--nm-surface-2)', padding: '20px', borderRadius: '10px', border: '1px solid var(--nm-border)', marginBottom: '30px', boxSizing: 'border-box' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px', flexWrap: 'wrap' }}>
-                <span style={{ fontWeight: 'bold', fontSize: '14px' }}>Posting as: {currentUser?.email}</span>
+                <span style={{ fontWeight: 'bold', fontSize: '14px', color: 'var(--nm-text-strong)' }}>Posting as: {currentUser?.email}</span>
                 <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold', ...getRoleBadgeStyle(userRole) }}>
                   {userRole}
                 </span>
@@ -559,7 +559,7 @@ function SadhnaFullDetails({
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
                 rows={3}
-                style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', marginBottom: '10px', boxSizing: 'border-box', fontSize: '14px' }}
+                style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', marginBottom: '10px', boxSizing: 'border-box', fontSize: '14px' }}
                 required
               />
               <button type="submit" disabled={isSubmitting} style={{ background: '#4f46e5', color: '#fff', border: 'none', padding: '8px 18px', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', fontSize: '14px' }}>
@@ -567,8 +567,8 @@ function SadhnaFullDetails({
               </button>
             </form>
           ) : (
-            <div style={{ background: '#fef3c7', padding: '20px', borderRadius: '8px', marginBottom: '25px', textAlign: 'center', border: '1px solid #f59e0b' }}>
-              <p style={{ margin: '0 0 10px 0', color: '#92400e', fontSize: '14px' }}>Comment karne ke liye kripya pehle sign in karein.</p>
+            <div style={{ background: 'var(--nm-warning-bg)', padding: '20px', borderRadius: '8px', marginBottom: '25px', textAlign: 'center', border: '1px solid var(--nm-warning-border)' }}>
+              <p style={{ margin: '0 0 10px 0', color: 'var(--nm-warning-text)', fontSize: '14px' }}>Comment karne ke liye kripya pehle sign in karein.</p>
               <button onClick={() => navigate('/login')} style={{ background: '#d97706', color: '#fff', border: 'none', padding: '8px 18px', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px' }}>
                 Sign In Now 🔑
               </button>
@@ -578,35 +578,35 @@ function SadhnaFullDetails({
           {/* Comments List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
             {comments.map((comment) => (
-              <div key={comment.id} style={{ background: '#fff', padding: '15px', borderRadius: '8px', border: '1px solid #e2e8f0', boxSizing: 'border-box' }}>
+              <div key={comment.id} style={{ background: 'var(--nm-surface-2)', padding: '15px', borderRadius: '8px', border: '1px solid var(--nm-border)', boxSizing: 'border-box' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ fontWeight: 'bold', fontSize: '14px', color: '#1e293b' }}>{comment.author}</span>
+                    <span style={{ fontWeight: 'bold', fontSize: '14px', color: 'var(--nm-text-strong)' }}>{comment.author}</span>
                     <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold', textTransform: 'uppercase', ...getRoleBadgeStyle(comment.role) }}>
                       {comment.role || 'User'}
                     </span>
                   </div>
-                  <span style={{ fontSize: '12px', color: '#94a3b8' }}>{new Date(comment.createdAt).toLocaleDateString()}</span>
+                  <span style={{ fontSize: '12px', color: 'var(--nm-text-subtle)' }}>{new Date(comment.createdAt).toLocaleDateString()}</span>
                 </div>
 
-                <p style={{ margin: '0 0 10px 0', color: '#334151', fontSize: '14px', wordBreak: 'break-word' }}>{comment.text}</p>
+                <p style={{ margin: '0 0 10px 0', color: 'var(--nm-text-body)', fontSize: '14px', wordBreak: 'break-word' }}>{comment.text}</p>
 
-                <button onClick={() => setReplyingToId(replyingToId === comment.id ? null : comment.id)} style={{ background: 'none', border: 'none', color: '#4f46e5', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold', padding: 0 }}>
+                <button onClick={() => setReplyingToId(replyingToId === comment.id ? null : comment.id)} style={{ background: 'none', border: 'none', color: 'var(--nm-accent)', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold', padding: 0 }}>
                   <i className="fa-solid fa-reply"></i> Reply
                 </button>
 
                 {/* Replies Display */}
                 {comment.replies && comment.replies.length > 0 && (
-                  <div style={{ marginTop: '12px', paddingLeft: '15px', borderLeft: '2px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <div style={{ marginTop: '12px', paddingLeft: '15px', borderLeft: '2px solid var(--nm-border-strong)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {comment.replies.map((reply) => (
-                      <div key={reply.id} style={{ background: '#f8fafc', padding: '10px', borderRadius: '6px' }}>
+                      <div key={reply.id} style={{ background: 'var(--nm-surface)', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-border)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                          <span style={{ fontWeight: 'bold', fontSize: '13px', color: '#334151' }}>{reply.author}</span>
+                          <span style={{ fontWeight: 'bold', fontSize: '13px', color: 'var(--nm-text-strong)' }}>{reply.author}</span>
                           <span style={{ fontSize: '9px', padding: '1px 6px', borderRadius: '10px', fontWeight: 'bold', textTransform: 'uppercase', ...getRoleBadgeStyle(reply.role) }}>
                             {reply.role || 'User'}
                           </span>
                         </div>
-                        <p style={{ margin: 0, fontSize: '13px', color: '#475569', wordBreak: 'break-word' }}>{reply.text}</p>
+                        <p style={{ margin: 0, fontSize: '13px', color: 'var(--nm-text-body)', wordBreak: 'break-word' }}>{reply.text}</p>
                       </div>
                     ))}
                   </div>
@@ -620,7 +620,7 @@ function SadhnaFullDetails({
                       placeholder="Write a reply..."
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
-                      style={{ flex: 1, minWidth: '200px', padding: '8px', fontSize: '13px', borderRadius: '4px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+                      style={{ flex: 1, minWidth: '200px', padding: '8px', fontSize: '13px', borderRadius: '4px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
                     />
                     <button onClick={() => handlePostReply(comment.id)} style={{ background: '#4f46e5', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: '4px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}>
                       Send

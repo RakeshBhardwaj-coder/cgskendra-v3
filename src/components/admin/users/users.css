@@ -7,3 +7,34 @@
 .role-badge.user { background: #e0e7ff; color: #4f46e5; }
 .btn-toggle-role { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; }
 .btn-toggle-role:hover { background: #e2e8f0; }
+
+html.dark .users-table th,
+html.dark .users-table td {
+  border-bottom-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .users-table th {
+  background: var(--nm-surface-2);
+  color: var(--nm-text-body);
+}
+
+html.dark .role-badge.admin {
+  background: var(--nm-danger-soft);
+  color: var(--nm-danger-text);
+}
+
+html.dark .role-badge.user {
+  background: var(--nm-accent-soft);
+  color: var(--nm-accent-text);
+}
+
+html.dark .btn-toggle-role {
+  background: var(--nm-surface-2);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .btn-toggle-role:hover {
+  background: var(--nm-surface-3);
+}

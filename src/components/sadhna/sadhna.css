@@ -784,3 +784,134 @@
   color: #34d399;
   font-size: 14px;
 }
+
+/* Night Mode */
+html.dark .sadhna-wrapper {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+html.dark .sadhna-title,
+html.dark .sadhna-card-title,
+html.dark .sadhna-article-header h1,
+html.dark .sadhna-loop-header h3 {
+  color: #f8fafc;
+}
+
+html.dark .sadhna-title i,
+html.dark .sadhna-scroll-hint,
+html.dark .sadhna-price,
+html.dark .sadhna-read-more,
+html.dark .sadhna-loop-header h3 i {
+  color: #818cf8;
+}
+
+html.dark .sadhna-subtitle,
+html.dark .sadhna-card-desc,
+html.dark .sadhna-breadcrumb,
+html.dark .sadhna-article-content,
+html.dark .sadhna-checklist ul {
+  color: #cbd5e1;
+}
+
+html.dark .sadhna-search-box input,
+html.dark .sadhna-select {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+html.dark .sadhna-categories-box,
+html.dark .sadhna-card,
+html.dark .sadhna-article-box,
+html.dark .sadhna-loop-box {
+  background-color: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .sadhna-categories-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+html.dark .sadhna-cat-btn {
+  background-color: #1a2438;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.dark .sadhna-cat-btn.active {
+  background-color: #4f46e5;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+html.dark .sadhna-img-box {
+  background-color: #1a2438;
+}
+
+html.dark .sadhna-card-footer,
+html.dark .sadhna-detail-topbar,
+html.dark .sadhna-article-content,
+html.dark .sadhna-loop-header {
+  border-color: #1e293b;
+}
+
+html.dark .sadhna-read-more:hover {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+
+html.dark .sadhna-back-btn,
+html.dark .sadhna-action-btn {
+  background-color: #1a2438;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.dark .sadhna-badge,
+html.dark .sadhna-large-price {
+  background-color: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #a5b4fc;
+}
+
+html.dark .sadhna-discount-btn {
+  background-color: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+html.dark .lead-text,
+html.dark .sadhna-checklist h4 {
+  color: #f1f5f9;
+}
+
+html.dark .sadhna-checklist {
+  background-color: #161f32;
+  border-color: #334155;
+}
+
+html.dark .sadhna-loop-item {
+  background-color: #161f32;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.dark .sadhna-loop-item.current {
+  background-color: rgba(99, 102, 241, 0.22);
+  border-color: #6366f1;
+  color: #e0e7ff;
+}
+
+html.dark .sadhna-loop-info p {
+  color: #f1f5f9;
+}
+
+html.dark .sadhna-loop-thumb {
+  background-color: #1e293b;
+}
+
+html.dark .sadhna-toast {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}

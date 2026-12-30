@@ -16,3 +16,53 @@
 .add-sub-row { display: flex; gap: 6px; }
 .add-sub-row input { flex: 1; padding: 4px 8px; font-size: 11px; border: 1px solid #cbd5e1; border-radius: 4px; }
 .add-sub-row button { background: #4f46e5; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: bold; }
+
+html.dark .category-form-card,
+html.dark .category-item-card {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .category-header-row h4 {
+  color: var(--nm-text-strong);
+}
+
+html.dark .btn-cat-edit {
+  background: var(--nm-accent-soft);
+  color: var(--nm-accent-text);
+}
+
+html.dark .btn-cat-delete {
+  background: var(--nm-danger-soft);
+  color: var(--nm-danger-text);
+}
+
+html.dark .subcategories-box {
+  background: var(--nm-surface-2);
+  border-color: var(--nm-border);
+}
+
+html.dark .subcategories-box label {
+  color: var(--nm-text-muted);
+}
+
+html.dark .sub-tag {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .sub-tag button {
+  color: var(--nm-danger-text);
+}
+
+html.dark .no-subs {
+  color: var(--nm-text-subtle);
+}
+
+html.dark .add-sub-row input {
+  background: var(--nm-input-bg);
+  border-color: var(--nm-input-border);
+  color: var(--nm-input-text);
+}

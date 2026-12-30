@@ -36,3 +36,44 @@
   text-decoration: underline;
   color: #4f46e5;
 }
+
+html.dark .admin-topbar {
+  background: var(--nm-surface);
+  border-bottom-color: var(--nm-border);
+}
+
+html.dark .admin-crumb {
+  color: var(--nm-text-muted);
+}
+
+html.dark .admin-crumb span,
+html.dark .crumb-link:hover {
+  color: var(--nm-accent-text);
+}
+
+html.dark .admin-page-title {
+  color: var(--nm-text-strong);
+}
+
+html.dark .admin-email-badge {
+  background: var(--nm-surface-2);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .admin-btn-line {
+  background: var(--nm-surface-2);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .admin-btn-line:hover {
+  background: var(--nm-surface-3);
+  border-color: var(--nm-border-strong);
+}
+
+html.dark .admin-btn-line.active {
+  background: var(--nm-accent-soft);
+  border-color: var(--nm-accent-border);
+  color: var(--nm-accent-text);
+}

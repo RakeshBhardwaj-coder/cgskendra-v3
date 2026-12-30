@@ -39,3 +39,101 @@
 .btn-card-edit { flex: 1; background: #e0e7ff; color: #4f46e5; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
 .btn-card-delete { flex: 1; background: #fee2e2; color: #dc2626; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
 .btn-card-share { width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 6px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; }
+
+html.dark .course-panel {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}
+
+html.dark .field label {
+  color: var(--nm-text-body);
+}
+
+html.dark .field input,
+html.dark .field select,
+html.dark .field textarea {
+  background: var(--nm-input-bg);
+  border-color: var(--nm-input-border);
+  color: var(--nm-input-text);
+}
+
+html.dark .features-manager-box {
+  background: var(--nm-surface-2);
+  border-color: var(--nm-border);
+}
+
+html.dark .feature-item-row {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+}
+
+html.dark .feature-index {
+  color: var(--nm-accent-text);
+}
+
+html.dark .feature-text {
+  color: var(--nm-text);
+}
+
+html.dark .btn-edit,
+html.dark .btn-card-edit {
+  background: var(--nm-accent-soft);
+  color: var(--nm-accent-text);
+}
+
+html.dark .btn-delete,
+html.dark .btn-card-delete {
+  background: var(--nm-danger-soft);
+  color: var(--nm-danger-text);
+}
+
+html.dark .quill-editor-wrapper {
+  background: var(--nm-input-bg);
+}
+
+html.dark .section-subtitle {
+  color: var(--nm-text-strong);
+}
+
+html.dark .course-card {
+  background: var(--nm-surface);
+  border-color: var(--nm-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .course-thumb {
+  background: var(--nm-surface-2);
+}
+
+html.dark .tag-cat {
+  background: var(--nm-accent-soft);
+  color: var(--nm-accent-text);
+}
+
+html.dark .tag-sub {
+  background: var(--nm-surface-3);
+  color: var(--nm-text-body);
+}
+
+html.dark .course-card-body h4 {
+  color: var(--nm-text-strong);
+}
+
+html.dark .course-features-count {
+  color: var(--nm-accent-text);
+}
+
+html.dark .course-card-body p {
+  color: var(--nm-text-muted);
+}
+
+html.dark .course-card-actions {
+  border-top-color: var(--nm-border);
+}
+
+html.dark .btn-card-share {
+  background: var(--nm-surface-2);
+  border-color: var(--nm-border);
+  color: var(--nm-text);
+}

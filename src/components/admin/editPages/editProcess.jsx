@@ -4,8 +4,8 @@ import './editProcess.css'; // Wahi CSS file use ki gayi hai taaki styling commo
 function EditProcess({ processData, setProcessData, handleProcessItemChange }) {
   return (
     <div>
-      <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#1e293b', marginBottom: '5px' }}>Process Section Live Layout Editor</h2>
-      <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '20px' }}>Neeche live layout preview mein directly text aur cards ke data ko badalkar process section ko edit karein.</p>
+      <h2 style={{ fontSize: '20px', fontWeight: '700', color: 'var(--nm-text-strong)', marginBottom: '5px' }}>Process Section Live Layout Editor</h2>
+      <p style={{ color: 'var(--nm-text-muted)', fontSize: '13px', marginBottom: '20px' }}>Neeche live layout preview mein directly text aur cards ke data ko badalkar process section ko edit karein.</p>
 
       {/* Section Header Live Preview Container */}
       <div className="preview-process-wrapper">
@@ -57,7 +57,7 @@ function EditProcess({ processData, setProcessData, handleProcessItemChange }) {
       </div>
 
       {/* Process Cards Grid Layout (01 to 04) - Matching website design */}
-      <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#1e293b', marginTop: '25px', marginBottom: '15px', borderBottom: '2px solid #e2e8f0', paddingBottom: '8px' }}>
+      <h3 style={{ fontSize: '18px', fontWeight: '700', color: 'var(--nm-text-strong)', marginTop: '25px', marginBottom: '15px', borderBottom: '2px solid var(--nm-border)', paddingBottom: '8px' }}>
         Process Cards Configuration (01 to 04)
       </h3>
       

@@ -199,3 +199,36 @@
   height: 100%;
   border: none;
 }
+
+/* Night Mode */
+html.dark .purchased-section {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+html.dark .verification-card,
+html.dark .course-card {
+  background: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .verification-card h2 {
+  color: #f8fafc;
+}
+
+html.dark .verification-card p {
+  color: #94a3b8;
+}
+
+html.dark .purchased-input,
+html.dark .purchased-textarea {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+html.dark .card-badge {
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+}

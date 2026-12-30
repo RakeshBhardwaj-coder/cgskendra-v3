@@ -117,7 +117,7 @@ function AdminRegistrations({ courses = [] }) {
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: '50px', color: '#4f46e5', fontWeight: 'bold' }}>
+      <div style={{ textAlign: 'center', padding: '50px', color: 'var(--nm-accent-text)', fontWeight: 'bold' }}>
         Loading Student Registrations...
       </div>
     );
@@ -128,19 +128,19 @@ function AdminRegistrations({ courses = [] }) {
       {/* Detail / Edit Modal */}
       {selectedReg && (
         <div style={{
-          background: '#fff',
+          background: 'var(--nm-surface)',
           borderRadius: '14px',
-          border: '1px solid #cbd5e1',
+          border: '1px solid var(--nm-border-strong)',
           padding: '24px',
           marginBottom: '24px',
-          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)'
+          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.16)'
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', paddingBottom: '14px', borderBottom: '1px solid #e2e8f0', marginBottom: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', paddingBottom: '14px', borderBottom: '1px solid var(--nm-border)', marginBottom: '20px' }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '18px', color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', color: 'var(--nm-text-strong)' }}>
                 {editMode ? 'Edit Student Registration (Admin Full Access)' : 'Student Registration Details'}
               </h3>
-              <span style={{ fontSize: '12px', color: '#64748b' }}>
+              <span style={{ fontSize: '12px', color: 'var(--nm-text-muted)' }}>
                 Ref: {selectedReg.referenceId || selectedReg.id} • Account: {selectedReg.accountEmail || '—'}
               </span>
             </div>
@@ -150,7 +150,7 @@ function AdminRegistrations({ courses = [] }) {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#1e293b', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
+                    style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--nm-border-strong)', background: 'var(--nm-surface-2)', color: 'var(--nm-text)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
                   >
                     <i className="fa-solid fa-print" style={{ marginRight: '6px' }}></i>Print
                   </button>
@@ -166,7 +166,7 @@ function AdminRegistrations({ courses = [] }) {
               <button
                 type="button"
                 onClick={() => { setSelectedReg(null); setEditMode(false); }}
-                style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#fff', color: '#475569', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
+                style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--nm-border)', background: 'var(--nm-surface-2)', color: 'var(--nm-text-body)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
               >
                 Close ✕
               </button>
@@ -267,7 +267,7 @@ function AdminRegistrations({ courses = [] }) {
               </div>
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
-                <button type="button" onClick={() => setEditMode(false)} style={{ padding: '10px 18px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer', fontWeight: '600' }}>
+                <button type="button" onClick={() => setEditMode(false)} style={{ padding: '10px 18px', borderRadius: '8px', border: '1px solid var(--nm-border-strong)', background: 'var(--nm-surface-2)', color: 'var(--nm-text)', cursor: 'pointer', fontWeight: '600' }}>
                   Cancel
                 </button>
                 <button type="submit" disabled={saving} style={{ padding: '10px 22px', borderRadius: '8px', border: 'none', background: '#4f46e5', color: '#fff', cursor: 'pointer', fontWeight: '700' }}>
@@ -298,25 +298,25 @@ function AdminRegistrations({ courses = [] }) {
 
                 <div style={{ width: '130px', textAlign: 'center', flexShrink: 0 }}>
                   {selectedReg.photoDataUrl ? (
-                    <img src={selectedReg.photoDataUrl} alt="Student" style={{ width: '120px', height: '145px', objectFit: 'cover', borderRadius: '10px', border: '1px solid #cbd5e1' }} />
+                    <img src={selectedReg.photoDataUrl} alt="Student" style={{ width: '120px', height: '145px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--nm-border-strong)' }} />
                   ) : (
-                    <div style={{ width: '120px', height: '145px', borderRadius: '10px', border: '1px dashed #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontSize: '12px' }}>
+                    <div style={{ width: '120px', height: '145px', borderRadius: '10px', border: '1px dashed var(--nm-border-strong)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--nm-text-subtle)', fontSize: '12px' }}>
                       No Photo
                     </div>
                   )}
-                  <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px' }}>Student Photo</div>
+                  <div style={{ fontSize: '11px', color: 'var(--nm-text-muted)', marginTop: '4px' }}>Student Photo</div>
                 </div>
               </div>
 
-              <div style={{ padding: '12px 14px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #e2e8f0', marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', marginBottom: '4px' }}>Address / पूरा पता</div>
-                <div style={{ fontSize: '14px', color: '#0f172a' }}>{selectedReg.address || '—'}</div>
+              <div style={{ padding: '12px 14px', borderRadius: '8px', background: 'var(--nm-surface-2)', border: '1px solid var(--nm-border)', marginBottom: '16px' }}>
+                <div style={{ fontSize: '11px', fontWeight: '700', color: 'var(--nm-text-muted)', textTransform: 'uppercase', marginBottom: '4px' }}>Address / पूरा पता</div>
+                <div style={{ fontSize: '14px', color: 'var(--nm-text-strong)' }}>{selectedReg.address || '—'}</div>
               </div>
 
               {rulesConfig?.rules?.length > 0 && (
-                <div style={{ padding: '14px 18px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#fafafa' }}>
-                  <h4 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#0f172a' }}>{rulesConfig.title || 'Rules & Conditions'}</h4>
-                  <ol style={{ margin: '0 0 0 18px', padding: 0, fontSize: '12.5px', color: '#334155', lineHeight: '1.6' }}>
+                <div style={{ padding: '14px 18px', borderRadius: '8px', border: '1px solid var(--nm-border)', background: 'var(--nm-surface-2)' }}>
+                  <h4 style={{ margin: '0 0 8px 0', fontSize: '14px', color: 'var(--nm-text-strong)' }}>{rulesConfig.title || 'Rules & Conditions'}</h4>
+                  <ol style={{ margin: '0 0 0 18px', padding: 0, fontSize: '12.5px', color: 'var(--nm-text-body)', lineHeight: '1.6' }}>
                     {rulesConfig.rules.map((rule, i) => (
                       <li key={i}>{rule}</li>
                     ))}
@@ -329,13 +329,13 @@ function AdminRegistrations({ courses = [] }) {
       )}
 
       {/* Registrations List */}
-      <div style={{ background: '#fff', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '22px', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
+      <div style={{ background: 'var(--nm-surface)', borderRadius: '12px', border: '1px solid var(--nm-border)', padding: '22px', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
           <div>
-            <h2 style={{ margin: '0 0 4px 0', fontSize: '19px', color: '#0f172a' }}>
+            <h2 style={{ margin: '0 0 4px 0', fontSize: '19px', color: 'var(--nm-text-strong)' }}>
               Student Registrations ({filtered.length})
             </h2>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--nm-text-muted)' }}>
               View full details, edit any student field, or print registration records.
             </p>
           </div>
@@ -345,12 +345,12 @@ function AdminRegistrations({ courses = [] }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, email, phone, course..."
-              style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '13px', minWidth: '230px' }}
+              style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13px', minWidth: '230px' }}
             />
             <button
               type="button"
               onClick={fetchRegistrations}
-              style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', cursor: 'pointer', fontSize: '13px', fontWeight: '600' }}
+              style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--nm-border-strong)', background: 'var(--nm-surface-2)', color: 'var(--nm-text)', cursor: 'pointer', fontSize: '13px', fontWeight: '600' }}
             >
               <i className="fa-solid fa-rotate-right"></i> Refresh
             </button>
@@ -358,14 +358,14 @@ function AdminRegistrations({ courses = [] }) {
         </div>
 
         {filtered.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b', background: '#f8fafc', borderRadius: '10px', border: '1px dashed #cbd5e1' }}>
+          <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--nm-text-muted)', background: 'var(--nm-surface-2)', borderRadius: '10px', border: '1px dashed var(--nm-border-strong)' }}>
             Koi registration record nahi mila.
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
               <thead>
-                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', textAlign: 'left' }}>
+                <tr style={{ background: 'var(--nm-surface-2)', borderBottom: '2px solid var(--nm-border)', textAlign: 'left' }}>
                   <th style={thStyle}>Photo</th>
                   <th style={thStyle}>Student Name</th>
                   <th style={thStyle}>Course</th>
@@ -377,32 +377,32 @@ function AdminRegistrations({ courses = [] }) {
               </thead>
               <tbody>
                 {filtered.map((reg) => (
-                  <tr key={reg.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={reg.id} style={{ borderBottom: '1px solid var(--nm-border)' }}>
                     <td style={tdStyle}>
                       {reg.photoDataUrl ? (
-                        <img src={reg.photoDataUrl} alt={reg.studentFullName} style={{ width: '40px', height: '48px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+                        <img src={reg.photoDataUrl} alt={reg.studentFullName} style={{ width: '40px', height: '48px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--nm-border-strong)' }} />
                       ) : (
-                        <div style={{ width: '40px', height: '48px', borderRadius: '6px', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
+                        <div style={{ width: '40px', height: '48px', borderRadius: '6px', background: 'var(--nm-surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--nm-text-subtle)' }}>
                           <i className="fa-solid fa-user"></i>
                         </div>
                       )}
                     </td>
                     <td style={tdStyle}>
-                      <div style={{ fontWeight: '700', color: '#0f172a' }}>{reg.studentFullName}</div>
-                      <div style={{ fontSize: '11.5px', color: '#64748b' }}>S/o {reg.fatherName || '—'}</div>
+                      <div style={{ fontWeight: '700', color: 'var(--nm-text-strong)' }}>{reg.studentFullName}</div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--nm-text-muted)' }}>S/o {reg.fatherName || '—'}</div>
                     </td>
                     <td style={tdStyle}>
-                      <span style={{ display: 'inline-block', padding: '3px 9px', borderRadius: '999px', background: '#eef2ff', color: '#4f46e5', fontWeight: '600', fontSize: '12px' }}>
+                      <span style={{ display: 'inline-block', padding: '3px 9px', borderRadius: '999px', background: 'var(--nm-accent-soft)', color: 'var(--nm-accent-text)', fontWeight: '600', fontSize: '12px' }}>
                         {reg.courseSelection || '—'}
                       </span>
                     </td>
                     <td style={tdStyle}>
-                      <div style={{ fontWeight: '600', color: '#1e293b' }}>{reg.phoneNumber}</div>
-                      <div style={{ fontSize: '11.5px', color: '#64748b' }}>{reg.yourEmail || reg.accountEmail}</div>
+                      <div style={{ fontWeight: '600', color: 'var(--nm-text)' }}>{reg.phoneNumber}</div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--nm-text-muted)' }}>{reg.yourEmail || reg.accountEmail}</div>
                     </td>
                     <td style={tdStyle}>
-                      <div>{reg.registrationDate || '—'}</div>
-                      <div style={{ fontSize: '11px', color: '#94a3b8' }}>{reg.referenceId || ''}</div>
+                      <div style={{ color: 'var(--nm-text)' }}>{reg.registrationDate || '—'}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--nm-text-subtle)' }}>{reg.referenceId || ''}</div>
                     </td>
                     <td style={tdStyle}>
                       <span style={{
@@ -410,8 +410,8 @@ function AdminRegistrations({ courses = [] }) {
                         borderRadius: '999px',
                         fontSize: '11.5px',
                         fontWeight: '700',
-                        background: reg.status === 'Approved' || reg.status === 'Verified' ? '#dcfce7' : reg.status === 'Rejected' ? '#fee2e2' : '#fef3c7',
-                        color: reg.status === 'Approved' || reg.status === 'Verified' ? '#15803d' : reg.status === 'Rejected' ? '#b91c1c' : '#b45309'
+                        background: reg.status === 'Approved' || reg.status === 'Verified' ? 'var(--nm-success-bg)' : reg.status === 'Rejected' ? 'var(--nm-danger-soft)' : 'var(--nm-warning-bg)',
+                        color: reg.status === 'Approved' || reg.status === 'Verified' ? 'var(--nm-success-text)' : reg.status === 'Rejected' ? 'var(--nm-danger-text)' : 'var(--nm-warning-text)'
                       }}>
                         {reg.status || 'Submitted'}
                       </span>
@@ -421,7 +421,7 @@ function AdminRegistrations({ courses = [] }) {
                         <button
                           type="button"
                           onClick={() => handleOpenView(reg, false)}
-                          style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#fff', color: '#1e293b', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+                          style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--nm-border-strong)', background: 'var(--nm-surface-2)', color: 'var(--nm-text)', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
                         >
                           See Details
                         </button>
@@ -435,7 +435,7 @@ function AdminRegistrations({ courses = [] }) {
                         <button
                           type="button"
                           onClick={() => handleDelete(reg)}
-                          style={{ padding: '6px 9px', borderRadius: '6px', border: 'none', background: '#fee2e2', color: '#dc2626', cursor: 'pointer', fontSize: '12px' }}
+                          style={{ padding: '6px 9px', borderRadius: '6px', border: 'none', background: 'var(--nm-danger-soft)', color: 'var(--nm-danger-text)', cursor: 'pointer', fontSize: '12px' }}
                           title="Delete"
                         >
                           <i className="fa-solid fa-trash"></i>
@@ -458,18 +458,18 @@ function DetailCell({ label, value, highlight = false }) {
     <div style={{
       padding: '8px 11px',
       borderRadius: '8px',
-      background: highlight ? '#eef2ff' : '#f8fafc',
-      border: `1px solid ${highlight ? '#c7d2fe' : '#e2e8f0'}`
+      background: highlight ? 'var(--nm-accent-soft)' : 'var(--nm-surface-2)',
+      border: `1px solid ${highlight ? 'var(--nm-accent-border)' : 'var(--nm-border)'}`
     }}>
-      <div style={{ fontSize: '10.5px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
-      <div style={{ fontSize: '13px', fontWeight: '600', color: '#0f172a', wordBreak: 'break-word' }}>{value || '—'}</div>
+      <div style={{ fontSize: '10.5px', fontWeight: '700', color: 'var(--nm-text-muted)', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
+      <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-strong)', wordBreak: 'break-word' }}>{value || '—'}</div>
     </div>
   );
 }
 
-const labelStyle = { display: 'block', fontSize: '12px', fontWeight: '600', color: '#334155', marginBottom: '4px' };
-const inputStyle = { width: '100%', padding: '8px 10px', borderRadius: '7px', border: '1px solid #cbd5e1', fontSize: '13.5px', boxSizing: 'border-box' };
-const thStyle = { padding: '10px 12px', fontSize: '12px', color: '#475569', fontWeight: '700', textTransform: 'uppercase' };
+const labelStyle = { display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--nm-text-body)', marginBottom: '4px' };
+const inputStyle = { width: '100%', padding: '8px 10px', borderRadius: '7px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13.5px', boxSizing: 'border-box' };
+const thStyle = { padding: '10px 12px', fontSize: '12px', color: 'var(--nm-text-body)', fontWeight: '700', textTransform: 'uppercase' };
 const tdStyle = { padding: '12px', verticalAlign: 'middle' };
 
 export default AdminRegistrations;

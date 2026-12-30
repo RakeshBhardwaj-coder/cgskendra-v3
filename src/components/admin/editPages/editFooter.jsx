@@ -4,8 +4,8 @@ import './editFooter.css'; // Wahi common CSS use ki gayi hai taaki styling matc
 function EditFooter({ aboutData, setAboutData }) {
   return (
     <div>
-      <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#1e293b', marginBottom: '5px' }}>Footer & About Section Live Editor</h2>
-      <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '20px' }}>Neeche diye gaye footer layout mein text aur contact details ko asani se edit karein[cite: 7].</p>
+      <h2 style={{ fontSize: '20px', fontWeight: '700', color: 'var(--nm-text-strong)', marginBottom: '5px' }}>Footer & About Section Live Editor</h2>
+      <p style={{ color: 'var(--nm-text-muted)', fontSize: '13px', marginBottom: '20px' }}>Neeche diye gaye footer layout mein text aur contact details ko asani se edit karein[cite: 7].</p>
 
       {/* Footer Preview Layout Container */}
       <div className="preview-info-wrapper" style={{ background: '#0f172a', color: '#fff', textAlign: 'left', padding: '30px', borderRadius: '12px' }}>

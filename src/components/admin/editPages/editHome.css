@@ -156,3 +156,8 @@
   background: #94a3b8;
   cursor: not-allowed;
 }
+
+html.dark .edit-section-heading-clean {
+  color: var(--nm-text-strong);
+  border-bottom-color: var(--nm-border);
+}

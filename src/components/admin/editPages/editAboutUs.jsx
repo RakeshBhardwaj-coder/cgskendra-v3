@@ -4,10 +4,10 @@ import './editAboutUs.css'; // Wahi common CSS use ki gayi hai taaki styling mat
 function EditAboutUs({ aboutData, setAboutData }) {
   return (
     <div>
-      <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#1e293b', marginBottom: '5px' }}>
+      <h2 style={{ fontSize: '20px', fontWeight: '700', color: 'var(--nm-text-strong)', marginBottom: '5px' }}>
         About Us & Section Live Editor
       </h2>
-      <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '20px' }}>
+      <p style={{ color: 'var(--nm-text-muted)', fontSize: '13px', marginBottom: '20px' }}>
         Yahan se aap website ke About Us section, YouTube banner aur contact details ko live edit kar sakte hain.
       </p>
 

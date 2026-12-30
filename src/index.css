@@ -1,4 +1,85 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --nm-bg: #f8fafc;
+  --nm-bg-alt: #fafafa;
+  --nm-surface: #ffffff;
+  --nm-surface-2: #f1f5f9;
+  --nm-surface-3: #f3f4f6;
+  --nm-border: #e2e8f0;
+  --nm-border-strong: #cbd5e1;
+  --nm-text: #0f172a;
+  --nm-text-strong: #1e293b;
+  --nm-text-body: #334155;
+  --nm-text-muted: #64748b;
+  --nm-text-subtle: #94a3b8;
+  --nm-input-bg: #ffffff;
+  --nm-input-border: #cbd5e1;
+  --nm-input-text: #0f172a;
+  --nm-accent: #4f46e5;
+  --nm-accent-soft: #eef2ff;
+  --nm-accent-border: #c7d2fe;
+  --nm-accent-text: #4338ca;
+  --nm-success-bg: #dcfce7;
+  --nm-success-soft: #ecfdf5;
+  --nm-success-border: #a7f3d0;
+  --nm-success-text: #15803d;
+  --nm-warning-bg: #fef3c7;
+  --nm-warning-soft: #fffbeb;
+  --nm-warning-border: #fde68a;
+  --nm-warning-text: #b45309;
+  --nm-danger-bg: #fee2e2;
+  --nm-danger-soft: #fef2f2;
+  --nm-danger-border: #fecaca;
+  --nm-danger-text: #dc2626;
+  --nm-info-bg: #ecfeff;
+  --nm-info-border: #a5f3fc;
+  --nm-info-text: #155e75;
+  --nm-row-editing: #f0fdf4;
+  --nm-overlay-lock: rgba(255, 255, 255, 0.84);
+}
+
+html.dark {
+  color-scheme: dark;
+  --nm-bg: #0b1120;
+  --nm-bg-alt: #0d1424;
+  --nm-surface: #111827;
+  --nm-surface-2: #1a2438;
+  --nm-surface-3: #1e293b;
+  --nm-border: #1e293b;
+  --nm-border-strong: #334155;
+  --nm-text: #f8fafc;
+  --nm-text-strong: #f1f5f9;
+  --nm-text-body: #cbd5e1;
+  --nm-text-muted: #94a3b8;
+  --nm-text-subtle: #64748b;
+  --nm-input-bg: #0f172a;
+  --nm-input-border: #334155;
+  --nm-input-text: #f1f5f9;
+  --nm-accent: #818cf8;
+  --nm-accent-soft: rgba(99, 102, 241, 0.16);
+  --nm-accent-border: rgba(129, 140, 248, 0.35);
+  --nm-accent-text: #a5b4fc;
+  --nm-success-bg: rgba(16, 185, 129, 0.16);
+  --nm-success-soft: rgba(16, 185, 129, 0.12);
+  --nm-success-border: rgba(52, 211, 153, 0.32);
+  --nm-success-text: #6ee7b7;
+  --nm-warning-bg: rgba(245, 158, 11, 0.16);
+  --nm-warning-soft: rgba(245, 158, 11, 0.12);
+  --nm-warning-border: rgba(251, 191, 36, 0.32);
+  --nm-warning-text: #fcd34d;
+  --nm-danger-bg: rgba(239, 68, 68, 0.16);
+  --nm-danger-soft: rgba(239, 68, 68, 0.12);
+  --nm-danger-border: rgba(248, 113, 113, 0.32);
+  --nm-danger-text: #fca5a5;
+  --nm-info-bg: rgba(6, 182, 212, 0.14);
+  --nm-info-border: rgba(34, 211, 238, 0.32);
+  --nm-info-text: #67e8f9;
+  --nm-row-editing: rgba(16, 185, 129, 0.12);
+  --nm-overlay-lock: rgba(11, 17, 32, 0.86);
+}
 
 html {
   scroll-behavior: smooth;
@@ -15,10 +96,150 @@ html {
 
 body {
   margin: 0;
-  @apply bg-white text-gray-900 transition-colors duration-300;
+  background-color: var(--nm-bg);
+  color: var(--nm-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Dark mode overrides */
-html.dark body {
-  @apply bg-gray-950 text-gray-100;
+/* Native form elements inside dark mode */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color-scheme: dark;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* Shared Theme Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-border-strong);
+  background: var(--nm-surface-2);
+  color: var(--nm-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--nm-accent-soft);
+  border-color: var(--nm-accent-border);
+  color: var(--nm-accent-text);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--nm-accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle-btn--compact {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--nm-surface);
+}
+
+.theme-toggle-btn--mobile {
+  width: 100%;
+  padding: 11px 14px;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html.dark .theme-toggle-icon {
+  color: #fbbf24;
+}
+
+html:not(.dark) .theme-toggle-icon {
+  color: #4f46e5;
+}
+
+/* ReactQuill Rich Text Editor Dark Mode */
+html.dark .ql-toolbar.ql-snow {
+  background: #1a2438;
+  border-color: #334155;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+html.dark .ql-container.ql-snow {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+html.dark .ql-editor.ql-blank::before {
+  color: #64748b;
+}
+
+html.dark .ql-snow .ql-stroke {
+  stroke: #cbd5e1;
+}
+
+html.dark .ql-snow .ql-fill,
+html.dark .ql-snow .ql-stroke.ql-fill {
+  fill: #cbd5e1;
+}
+
+html.dark .ql-snow .ql-picker,
+html.dark .ql-snow .ql-picker-label {
+  color: #cbd5e1;
+}
+
+html.dark .ql-snow .ql-picker-options {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+html.dark .ql-snow.ql-toolbar button:hover .ql-stroke,
+html.dark .ql-snow.ql-toolbar button.ql-active .ql-stroke {
+  stroke: #818cf8;
+}
+
+html.dark .ql-snow.ql-toolbar button:hover .ql-fill,
+html.dark .ql-snow.ql-toolbar button.ql-active .ql-fill {
+  fill: #818cf8;
+}
+
+html.dark .ql-snow .ql-tooltip {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .ql-snow .ql-tooltip input[type="text"] {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+/* Keep print slips clean light paper even in night mode */
+@media print {
+  html.dark,
+  html.dark body {
+    color-scheme: light;
+    background: #ffffff;
+    color: #000000;
+  }
 }

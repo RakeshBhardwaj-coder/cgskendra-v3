@@ -430,16 +430,16 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
             <>
               {/* COURSES LIST BREADCRUMB */}
               {activeTab === 'courses' && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px', padding: '10px 16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '14px' }}>
-                  <span style={{ cursor: 'pointer', color: '#4f46e5', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={goToSubcategoriesView}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px', padding: '10px 16px', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', borderRadius: '8px', fontSize: '14px' }}>
+                  <span style={{ cursor: 'pointer', color: 'var(--nm-accent)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={goToSubcategoriesView}>
                     <i className="fa-solid fa-house"></i> Home
                   </span>
-                  <span style={{ color: '#94a3b8' }}>/</span>
-                  <span style={{ cursor: 'pointer', color: '#4f46e5', fontWeight: '600' }} onClick={goToSubcategoriesView}>
+                  <span style={{ color: 'var(--nm-text-subtle)' }}>/</span>
+                  <span style={{ cursor: 'pointer', color: 'var(--nm-accent)', fontWeight: '600' }} onClick={goToSubcategoriesView}>
                     {selectedCategory?.name || 'Category'}
                   </span>
-                  <span style={{ color: '#94a3b8' }}>/</span>
-                  <span style={{ color: '#1e293b', fontWeight: '700' }}>{selectedSubCategoryName}</span>
+                  <span style={{ color: 'var(--nm-text-subtle)' }}>/</span>
+                  <span style={{ color: 'var(--nm-text-strong)', fontWeight: '700' }}>{selectedSubCategoryName}</span>
                 </div>
               )}
 
@@ -515,7 +515,7 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
                             key={index}
                             onClick={() => openSubCategoryCourses(subName)}
                             className="btn-26-style"
-                            style={{ position: 'relative', padding: '20px 24px', fontSize: '16px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: '#4f46e5', background: 'rgba(79, 70, 229, 0.05)', border: '2px solid #4f46e5', borderRadius: '12px', cursor: 'pointer', outline: 'none', overflow: 'hidden', zIndex: 1, boxShadow: '0 4px 15px rgba(79, 70, 229, 0.15)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                            style={{ position: 'relative', padding: '20px 24px', fontSize: '16px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--nm-accent)', background: 'var(--nm-accent-soft)', border: '2px solid var(--nm-accent)', borderRadius: '12px', cursor: 'pointer', outline: 'none', overflow: 'hidden', zIndex: 1, boxShadow: '0 4px 15px rgba(79, 70, 229, 0.15)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                           >
                             <span>{subName}</span>
                             <span style={{ fontSize: '12px', fontWeight: '400', opacity: 0.8, textTransform: 'none' }}>
@@ -525,7 +525,7 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
                         );
                       })
                     ) : (
-                      <div style={{ padding: '20px', textAlign: 'center', background: '#fff', borderRadius: '8px', gridColumn: '1 / -1' }}>
+                      <div style={{ padding: '20px', textAlign: 'center', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', color: 'var(--nm-text-muted)', borderRadius: '8px', gridColumn: '1 / -1' }}>
                         No subcategories found for this category.
                       </div>
                     )}
@@ -537,39 +537,39 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
               {activeTab === 'courses' && (
                 <div style={{ marginTop: '24px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-                    <h3 style={{ margin: 0, color: '#333' }}>
+                    <h3 style={{ margin: 0, color: 'var(--nm-text-strong)' }}>
                       Courses in "{selectedSubCategoryName}"
                     </h3>
-                    <button onClick={goToSubcategoriesView} style={{ background: '#f3f4f6', border: '1px solid #d1d5db', padding: '6px 14px', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '13px', color: '#374151' }}>
+                    <button onClick={goToSubcategoriesView} style={{ background: 'var(--nm-surface-2)', border: '1px solid var(--nm-border-strong)', padding: '6px 14px', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '13px', color: 'var(--nm-text-body)' }}>
                       <i className="fa-solid fa-arrow-left"></i> Back to Categories
                     </button>
                   </div>
 
                   {/* 🌟 ADVANCED PRICE FILTER & SORT SECTION */}
-                  <div style={{ background: '#ffffff', padding: '16px 20px', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  <div style={{ background: 'var(--nm-surface)', padding: '16px 20px', borderRadius: '12px', border: '1px solid var(--nm-border)', marginBottom: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '15px' }}>
                       {/* Price Type Buttons */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                        <span style={{ fontWeight: '600', fontSize: '14px', color: '#475569' }}>
-                          <i className="fa-solid fa-filter" style={{ color: '#4f46e5', marginRight: '6px' }}></i> Type:
+                        <span style={{ fontWeight: '600', fontSize: '14px', color: 'var(--nm-text-body)' }}>
+                          <i className="fa-solid fa-filter" style={{ color: 'var(--nm-accent)', marginRight: '6px' }}></i> Type:
                         </span>
                         <div style={{ display: 'flex', gap: '6px' }}>
                           <button 
                             onClick={() => setPriceTypeFilter('all')}
-                            style={{ padding: '6px 12px', borderRadius: '6px', border: priceTypeFilter === 'all' ? '1.5px solid #4f46e5' : '1px solid #cbd5e1', background: priceTypeFilter === 'all' ? '#4f46e5' : '#f8fafc', color: priceTypeFilter === 'all' ? '#fff' : '#334155', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
+                            style={{ padding: '6px 12px', borderRadius: '6px', border: priceTypeFilter === 'all' ? '1.5px solid #4f46e5' : '1px solid var(--nm-border-strong)', background: priceTypeFilter === 'all' ? '#4f46e5' : 'var(--nm-surface-2)', color: priceTypeFilter === 'all' ? '#fff' : 'var(--nm-text-body)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
                           >
                             All
                           </button>
                           <button 
                             onClick={() => setPriceTypeFilter('free')}
-                            style={{ padding: '6px 12px', borderRadius: '6px', border: priceTypeFilter === 'free' ? '1.5px solid #10b981' : '1px solid #cbd5e1', background: priceTypeFilter === 'free' ? '#10b981' : '#f8fafc', color: priceTypeFilter === 'free' ? '#fff' : '#334155', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
+                            style={{ padding: '6px 12px', borderRadius: '6px', border: priceTypeFilter === 'free' ? '1.5px solid #10b981' : '1px solid var(--nm-border-strong)', background: priceTypeFilter === 'free' ? '#10b981' : 'var(--nm-surface-2)', color: priceTypeFilter === 'free' ? '#fff' : 'var(--nm-text-body)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
                           >
                             Free
                           </button>
                           <button 
                             onClick={() => setPriceTypeFilter('paid')}
-                            style={{ padding: '6px 12px', borderRadius: '6px', border: priceTypeFilter === 'paid' ? '1.5px solid #f59e0b' : '1px solid #cbd5e1', background: priceTypeFilter === 'paid' ? '#f59e0b' : '#f8fafc', color: priceTypeFilter === 'paid' ? '#fff' : '#334155', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
+                            style={{ padding: '6px 12px', borderRadius: '6px', border: priceTypeFilter === 'paid' ? '1.5px solid #f59e0b' : '1px solid var(--nm-border-strong)', background: priceTypeFilter === 'paid' ? '#f59e0b' : 'var(--nm-surface-2)', color: priceTypeFilter === 'paid' ? '#fff' : 'var(--nm-text-body)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
                           >
                             Paid
                           </button>
@@ -578,11 +578,11 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
 
                       {/* Sorting options */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontWeight: '600', fontSize: '14px', color: '#475569' }}>Sort:</span>
+                        <span style={{ fontWeight: '600', fontSize: '14px', color: 'var(--nm-text-body)' }}>Sort:</span>
                         <select 
                           value={sortBy} 
                           onChange={(e) => setSortBy(e.target.value)}
-                          style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff', cursor: 'pointer' }}
+                          style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', fontSize: '13px', outline: 'none', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', cursor: 'pointer' }}
                         >
                           <option value="default">Default</option>
                           <option value="low-high">Price: Low to High</option>
@@ -592,22 +592,22 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
 
                       {/* Keyword Search */}
                       <div style={{ position: 'relative', minWidth: '200px', flex: '1', maxWidth: '280px' }}>
-                        <i className="fa-solid fa-magnifying-glass" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', fontSize: '13px' }}></i>
+                        <i className="fa-solid fa-magnifying-glass" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--nm-text-subtle)', fontSize: '13px' }}></i>
                         <input 
                           type="text"
                           placeholder="Search course..."
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
-                          style={{ width: '100%', padding: '6px 12px 6px 34px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
+                          style={{ width: '100%', padding: '6px 12px 6px 34px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '13px', outline: 'none' }}
                         />
                       </div>
                     </div>
 
                     {/* Max Price Range Slider (Appears only if Paid or All is selected) */}
                     {priceTypeFilter !== 'free' && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '15px', paddingTop: '10px', borderTop: '1px dashed #e2e8f0', flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '13px', fontWeight: '600', color: '#64748b' }}>
-                          Max Budget: <strong style={{ color: '#4f46e5' }}>₹{maxPriceLimit.toLocaleString()}</strong>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '15px', paddingTop: '10px', borderTop: '1px dashed var(--nm-border)', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--nm-text-muted)' }}>
+                          Max Budget: <strong style={{ color: 'var(--nm-accent)' }}>₹{maxPriceLimit.toLocaleString()}</strong>
                         </span>
                         <input 
                           type="range" 
@@ -720,7 +720,7 @@ function Sadhna({ onDetailToggle, resetSignal = 0 }) {
                     }
                     return matchesCategory && matchesSubCategory && isPublic && matchesPriceType && matchesBudget && matchesSearch;
                   }).length === 0 && (
-                    <div style={{ textAlign: 'center', padding: '40px', background: '#fff', borderRadius: '8px', marginTop: '20px', color: '#64748b' }}>
+                    <div style={{ textAlign: 'center', padding: '40px', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', borderRadius: '8px', marginTop: '20px', color: 'var(--nm-text-muted)' }}>
                       Aapke select kiye gaye price range ya filter ke anusaar koi course uplabdh nahi hai.
                     </div>
                   )}

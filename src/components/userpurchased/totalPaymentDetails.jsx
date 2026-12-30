@@ -3,7 +3,7 @@ import React from 'react';
 
 export default function TotalPaymentDetails({ course, badgeText, badgeBg, badgeColor, buttonText, buttonBg, onActionClick }) {
   return (
-    <div style={{ background: '#fff', borderRadius: '10px', overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 2px 5px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--nm-surface)', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--nm-border)', boxShadow: '0 2px 8px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column' }}>
       <div style={{ height: '160px', background: '#000', overflow: 'hidden' }}>
         <img src={course.imageUrl || 'https://via.placeholder.com/300x160'} alt={course.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </div>
@@ -16,8 +16,8 @@ export default function TotalPaymentDetails({ course, badgeText, badgeBg, badgeC
             {badgeText}
           </span>
         </div>
-        <h3 style={{ fontSize: '16px', color: '#1e293b', marginBottom: '10px' }}>{course.title}</h3>
-        <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '20px', flexGrow: 1 }}>
+        <h3 style={{ fontSize: '16px', color: 'var(--nm-text-strong)', marginBottom: '10px' }}>{course.title}</h3>
+        <p style={{ fontSize: '13px', color: 'var(--nm-text-muted)', marginBottom: '20px', flexGrow: 1 }}>
           {course.fullDescription ? `${course.fullDescription.slice(0, 90)}...` : 'No description available.'}
         </p>
         <button

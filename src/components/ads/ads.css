@@ -44,3 +44,17 @@
   font-size: 13px;
   font-weight: 500;
 }
+
+/* Night Mode */
+html.dark .ad-label {
+  color: #64748b;
+}
+
+html.dark .ad-content-box {
+  background: #111827;
+  border-color: #334155;
+}
+
+html.dark .ad-placeholder {
+  color: #94a3b8;
+}

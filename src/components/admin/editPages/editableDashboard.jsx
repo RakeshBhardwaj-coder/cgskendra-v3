@@ -220,12 +220,12 @@ function EditableDashboard() {
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '900px', margin: '0 auto', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-      <h2 style={{ marginBottom: '15px', color: '#1e293b' }}>Website Pages Editor</h2>
-      <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '20px' }}>Yahan se aap website ke alag-alag sections aur social links ko live edit kar sakte hain.</p>
+    <div style={{ padding: '20px', maxWidth: '900px', margin: '0 auto', background: 'var(--nm-surface)', border: '1px solid var(--nm-border)', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+      <h2 style={{ marginBottom: '15px', color: 'var(--nm-text-strong)' }}>Website Pages Editor</h2>
+      <p style={{ color: 'var(--nm-text-muted)', fontSize: '14px', marginBottom: '20px' }}>Yahan se aap website ke alag-alag sections aur social links ko live edit kar sakte hain.</p>
 
       {/* Navigation Tabs (Added 'footer') */}
-      <div style={{ display: 'flex', gap: '10px', borderBottom: '2px solid #e2e8f0', paddingBottom: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '10px', borderBottom: '2px solid var(--nm-border)', paddingBottom: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
         {['home', 'process', 'info', 'about', 'footer'].map((tab) => (
           <button
             key={tab}
@@ -237,8 +237,8 @@ function EditableDashboard() {
               fontWeight: 'bold',
               cursor: 'pointer',
               textTransform: 'capitalize',
-              backgroundColor: activeTab === tab ? '#4f46e5' : '#f1f5f9',
-              color: activeTab === tab ? '#fff' : '#475569',
+              backgroundColor: activeTab === tab ? '#4f46e5' : 'var(--nm-surface-2)',
+              color: activeTab === tab ? '#fff' : 'var(--nm-text-body)',
               transition: 'all 0.2s ease'
             }}
             type="button"
@@ -249,7 +249,7 @@ function EditableDashboard() {
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '40px', color: '#4f46e5', fontWeight: 'bold' }}>Loading content...</div>
+        <div style={{ textAlign: 'center', padding: '40px', color: 'var(--nm-accent-text)', fontWeight: 'bold' }}>Loading content...</div>
       ) : (
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           

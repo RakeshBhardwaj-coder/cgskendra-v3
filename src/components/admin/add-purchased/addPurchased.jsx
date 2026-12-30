@@ -301,8 +301,8 @@ function AdminPurchased() {
   if (loading) {
     return (
       <div className="admin-purchased-loading" style={{ textAlign: 'center', padding: '80px' }}>
-        <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '28px', color: '#4f46e5' }}></i>
-        <p style={{ marginTop: '10px', color: '#64748b' }}>Account settlement data load ho raha hai...</p>
+        <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '28px', color: 'var(--nm-accent-text)' }}></i>
+        <p style={{ marginTop: '10px', color: 'var(--nm-text-muted)' }}>Account settlement data load ho raha hai...</p>
       </div>
     );
   }
@@ -312,39 +312,39 @@ function AdminPurchased() {
       
       {/* FINANCIAL SUMMARY CARDS */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '15px', marginBottom: '25px' }}>
-        <div style={{ background: '#fff', padding: '18px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 'bold' }}>TOTAL ENROLLED RECORDS</span>
-          <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#4f46e5', marginTop: '4px' }}>{purchases.length}</div>
+        <div style={{ background: 'var(--nm-surface)', padding: '18px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--nm-text-muted)', fontWeight: 'bold' }}>TOTAL ENROLLED RECORDS</span>
+          <div style={{ fontSize: '22px', fontWeight: 'bold', color: 'var(--nm-accent-text)', marginTop: '4px' }}>{purchases.length}</div>
         </div>
-        <div style={{ background: '#fff', padding: '18px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 'bold' }}>TOTAL COURSE VALUE</span>
-          <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#1e293b', marginTop: '4px' }}>₹{totalRevenueEnrolled}</div>
+        <div style={{ background: 'var(--nm-surface)', padding: '18px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--nm-text-muted)', fontWeight: 'bold' }}>TOTAL COURSE VALUE</span>
+          <div style={{ fontSize: '22px', fontWeight: 'bold', color: 'var(--nm-text-strong)', marginTop: '4px' }}>₹{totalRevenueEnrolled}</div>
         </div>
-        <div style={{ background: '#fff', padding: '18px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 'bold' }}>TOTAL COLLECTED (PAID)</span>
+        <div style={{ background: 'var(--nm-surface)', padding: '18px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--nm-text-muted)', fontWeight: 'bold' }}>TOTAL COLLECTED (PAID)</span>
           <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#16a34a', marginTop: '4px' }}>₹{totalCollectedAmount}</div>
         </div>
-        <div style={{ background: '#fff', padding: '18px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 'bold' }}>TOTAL PENDING DUES</span>
+        <div style={{ background: 'var(--nm-surface)', padding: '18px', borderRadius: '10px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--nm-text-muted)', fontWeight: 'bold' }}>TOTAL PENDING DUES</span>
           <div style={{ fontSize: '22px', fontWeight: 'bold', color: totalPendingDues > 0 ? '#dc2626' : '#16a34a', marginTop: '4px' }}>₹{totalPendingDues}</div>
         </div>
       </div>
 
       {/* FORM: Assign Course */}
-      <div style={{ background: '#fff', padding: '24px', borderRadius: '10px', marginBottom: '30px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-        <h2 style={{ fontSize: '18px', color: '#1e293b', marginBottom: '15px' }}>
+      <div style={{ background: 'var(--nm-surface)', padding: '24px', borderRadius: '10px', marginBottom: '30px', border: '1px solid var(--nm-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+        <h2 style={{ fontSize: '18px', color: 'var(--nm-text-strong)', marginBottom: '15px' }}>
           ➕ Assign Course & Root Account Settlement Entry
         </h2>
         
         <form onSubmit={handleAssignPurchase} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '15px', alignItems: 'end' }}>
           
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#475569', marginBottom: '6px' }}>Select User:</label>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: 'var(--nm-text-body)', marginBottom: '6px' }}>Select User:</label>
             <select 
               value={selectedUserId} 
               onChange={(e) => setSelectedUserId(e.target.value)} 
               required
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
             >
               <option value="">-- Choose User --</option>
               {users.map(u => (
@@ -356,11 +356,11 @@ function AdminPurchased() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#475569', marginBottom: '6px' }}>Filter Category:</label>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: 'var(--nm-text-body)', marginBottom: '6px' }}>Filter Category:</label>
             <select 
               value={selectedCategory} 
               onChange={(e) => { setSelectedCategory(e.target.value); setSelectedCourseId(''); }}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
             >
               <option value="">-- All Categories --</option>
               {categories.map((cat, idx) => (
@@ -370,12 +370,12 @@ function AdminPurchased() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#475569', marginBottom: '6px' }}>Select Course:</label>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: 'var(--nm-text-body)', marginBottom: '6px' }}>Select Course:</label>
             <select 
               value={selectedCourseId} 
               onChange={(e) => handleCourseSelectChange(e.target.value)} 
               required
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
             >
               <option value="">-- Choose Course --</option>
               {filteredCoursesForDropdown.map(c => (
@@ -387,35 +387,35 @@ function AdminPurchased() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#475569', marginBottom: '6px' }}>Total Fee (₹):</label>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: 'var(--nm-text-body)', marginBottom: '6px' }}>Total Fee (₹):</label>
             <input 
               type="number" 
               placeholder="e.g. 1000" 
               value={totalFeeInput} 
               onChange={(e) => setTotalFeeInput(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#475569', marginBottom: '6px' }}>Amount Paid (₹):</label>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: 'var(--nm-text-body)', marginBottom: '6px' }}>Amount Paid (₹):</label>
             <input 
               type="number" 
               placeholder="e.g. 500" 
               value={amountPaidInput} 
               onChange={(e) => setAmountPaidInput(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', boxSizing: 'border-box' }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#475569', marginBottom: '6px' }}>Status:</label>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: 'var(--nm-text-body)', marginBottom: '6px' }}>Status:</label>
             <select
               value={statusInput}
               onChange={(e) => setStatusInput(e.target.value)}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
             >
               <option value="Pending Verification">Pending Verification ⏳</option>
               <option value="FULL PAID">FULL PAID (Approved) 🟢</option>
@@ -439,8 +439,8 @@ function AdminPurchased() {
       {/* Purchase Records & Settlement Table */}
       <div className="purchased-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '15px' }}>
         <div>
-          <h2 style={{ fontSize: '20px', color: '#1e293b', margin: 0 }}>Root Purchases Collection Records</h2>
-          <p style={{ color: '#64748b', fontSize: '13px', margin: '4px 0 0 0' }}>Table ke andar direct values edit karein ya record delete karein.</p>
+          <h2 style={{ fontSize: '20px', color: 'var(--nm-text-strong)', margin: 0 }}>Root Purchases Collection Records</h2>
+          <p style={{ color: 'var(--nm-text-muted)', fontSize: '13px', margin: '4px 0 0 0' }}>Table ke andar direct values edit karein ya record delete karein.</p>
         </div>
         
         <button 
@@ -452,18 +452,18 @@ function AdminPurchased() {
       </div>
 
       {/* SEARCH & STATUS FILTER */}
-      <div style={{ display: 'flex', gap: '15px', marginBottom: '20px', flexWrap: 'wrap', background: '#fff', padding: '15px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+      <div style={{ display: 'flex', gap: '15px', marginBottom: '20px', flexWrap: 'wrap', background: 'var(--nm-surface)', padding: '15px', borderRadius: '10px', border: '1px solid var(--nm-border)' }}>
         <input 
           type="text" 
           placeholder="Search by user name, email or course..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          style={{ flex: 1, minWidth: '240px', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '14px' }}
+          style={{ flex: 1, minWidth: '240px', padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontSize: '14px' }}
         />
         <select 
           value={statusFilter} 
           onChange={(e) => setStatusFilter(e.target.value)}
-          style={{ padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '14px', background: '#fff' }}
+          style={{ padding: '10px', borderRadius: '6px', border: '1px solid var(--nm-input-border)', fontSize: '14px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)' }}
         >
           <option value="ALL">All Payment Status</option>
           <option value="FULL PAID">FULL PAID 🟢</option>
@@ -473,14 +473,14 @@ function AdminPurchased() {
       </div>
 
       {filteredPurchases.length === 0 ? (
-        <div style={{ textAlign: 'center', background: '#fff', padding: '50px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-          <p style={{ color: '#64748b' }}>Koi purchase record nahi mila.</p>
+        <div style={{ textAlign: 'center', background: 'var(--nm-surface)', padding: '50px', borderRadius: '10px', border: '1px solid var(--nm-border)' }}>
+          <p style={{ color: 'var(--nm-text-muted)' }}>Koi purchase record nahi mila.</p>
         </div>
       ) : (
-        <div style={{ background: '#fff', borderRadius: '10px', border: '1px solid #e2e8f0', overflowX: 'auto', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: 'var(--nm-surface)', borderRadius: '10px', border: '1px solid var(--nm-border)', overflowX: 'auto', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
             <thead>
-              <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+              <tr style={{ background: 'var(--nm-surface-2)', borderBottom: '1px solid var(--nm-border)', color: 'var(--nm-text-body)' }}>
                 <th style={{ padding: '12px 15px' }}>User / Email</th>
                 <th style={{ padding: '12px 15px' }}>Course Title</th>
                 <th style={{ padding: '12px 15px' }}>Total Fee (₹)</th>
@@ -495,18 +495,18 @@ function AdminPurchased() {
                 const isEditingThisRow = editingRowId === item.id;
 
                 return (
-                  <tr key={item.id} style={{ borderBottom: '1px solid #f1f5f9', background: isEditingThisRow ? '#f0fdf4' : 'transparent' }}>
+                  <tr key={item.id} style={{ borderBottom: '1px solid var(--nm-border)', background: isEditingThisRow ? 'var(--nm-row-editing)' : 'transparent' }}>
                     
                     {/* User Info */}
                     <td style={{ padding: '12px 15px' }}>
-                      <div style={{ fontWeight: 'bold', color: '#1e293b' }}>{item.userName}</div>
-                      <div style={{ fontSize: '12px', color: '#64748b' }}>{item.userEmail}</div>
+                      <div style={{ fontWeight: 'bold', color: 'var(--nm-text-strong)' }}>{item.userName}</div>
+                      <div style={{ fontSize: '12px', color: 'var(--nm-text-muted)' }}>{item.userEmail}</div>
                     </td>
 
                     {/* Course Title */}
                     <td style={{ padding: '12px 15px' }}>
-                      <div style={{ fontWeight: '600', color: '#334155' }}>{item.courseTitle}</div>
-                      <span style={{ fontSize: '11px', background: '#e0e7ff', color: '#4338ca', padding: '2px 6px', borderRadius: '4px' }}>{item.category}</span>
+                      <div style={{ fontWeight: '600', color: 'var(--nm-text-body)' }}>{item.courseTitle}</div>
+                      <span style={{ fontSize: '11px', background: 'var(--nm-accent-soft)', color: 'var(--nm-accent-text)', padding: '2px 6px', borderRadius: '4px' }}>{item.category}</span>
                     </td>
 
                     {/* Total Fee Column */}
@@ -516,10 +516,10 @@ function AdminPurchased() {
                           type="number" 
                           value={inlineFee} 
                           onChange={(e) => setInlineFee(e.target.value)}
-                          style={{ width: '90px', padding: '6px', borderRadius: '4px', border: '1px solid #10b981', fontWeight: 'bold' }}
+                          style={{ width: '90px', padding: '6px', borderRadius: '4px', border: '1px solid #10b981', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', fontWeight: 'bold' }}
                         />
                       ) : (
-                        <strong style={{ color: '#1e293b' }}>₹{item.totalFee}</strong>
+                        <strong style={{ color: 'var(--nm-text-strong)' }}>₹{item.totalFee}</strong>
                       )}
                     </td>
 
@@ -530,7 +530,7 @@ function AdminPurchased() {
                           type="number" 
                           value={inlinePaid} 
                           onChange={(e) => setInlinePaid(e.target.value)}
-                          style={{ width: '90px', padding: '6px', borderRadius: '4px', border: '1px solid #10b981', fontWeight: 'bold', color: '#16a34a' }}
+                          style={{ width: '90px', padding: '6px', borderRadius: '4px', border: '1px solid #10b981', background: 'var(--nm-input-bg)', fontWeight: 'bold', color: 'var(--nm-success-text)' }}
                         />
                       ) : (
                         <strong style={{ color: '#16a34a' }}>₹{item.paidAmount}</strong>
@@ -548,7 +548,7 @@ function AdminPurchased() {
                         <select
                           value={inlineStatus}
                           onChange={(e) => setInlineStatus(e.target.value)}
-                          style={{ padding: '4px 8px', borderRadius: '4px', fontSize: '12px' }}
+                          style={{ padding: '4px 8px', borderRadius: '4px', fontSize: '12px', background: 'var(--nm-input-bg)', color: 'var(--nm-input-text)', border: '1px solid var(--nm-input-border)' }}
                         >
                           <option value="Pending Verification">Pending Verification</option>
                           <option value="FULL PAID">FULL PAID</option>
@@ -557,8 +557,8 @@ function AdminPurchased() {
                       ) : (
                         <span style={{ 
                           padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold',
-                          background: (item.paymentStatus === 'FULL PAID' || item.paymentStatus === 'approved') ? '#dcfce7' : (item.paymentStatus === 'PARTIAL PAID' ? '#fef3c7' : '#fee2e2'),
-                          color: (item.paymentStatus === 'FULL PAID' || item.paymentStatus === 'approved') ? '#166534' : (item.paymentStatus === 'PARTIAL PAID' ? '#92400e' : '#991b1b')
+                          background: (item.paymentStatus === 'FULL PAID' || item.paymentStatus === 'approved') ? 'var(--nm-success-bg)' : (item.paymentStatus === 'PARTIAL PAID' ? 'var(--nm-warning-bg)' : 'var(--nm-danger-soft)'),
+                          color: (item.paymentStatus === 'FULL PAID' || item.paymentStatus === 'approved') ? 'var(--nm-success-text)' : (item.paymentStatus === 'PARTIAL PAID' ? 'var(--nm-warning-text)' : 'var(--nm-danger-text)')
                         }}>
                           {item.paymentStatus}
                         </span>
